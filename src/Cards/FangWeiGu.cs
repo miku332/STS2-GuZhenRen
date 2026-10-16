@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Models.Capabilities;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace GuZhenRen.Cards;
@@ -90,4 +91,15 @@ public sealed class FangWeiGu : GuZhenRenCardTemplate
             && guCard.Rank is >= 1 and <= 9
             && card.CanBeGeneratedInCombat;
     }
+}
+
+[RegisterModelCapability]
+[RegisterDefaultModelCapability(typeof(FangWeiGu))]
+public sealed class FangWeiGuPlayResultCapability
+    : CardCapability, ICardPlayResultContributor
+{
+    // Tower 1 uses purgeOnUse: the card leaves combat instead of entering
+    // either the discard pile or the exhaust pile.
+    public PileType? GetResultPileTypeForCardPlay(CardModel card) =>
+        PileType.None;
 }
