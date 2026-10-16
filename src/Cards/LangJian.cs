@@ -50,7 +50,7 @@ public sealed class LangJian : GuZhenRenCardTemplate
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        if (cardPlay.Card == this
+        if (cardPlay.Card.Id == Id
             || Pile?.Type != PileType.Discard
             || cardPlay.Card.Owner != Owner
             || cardPlay.Card.Type != CardType.Attack

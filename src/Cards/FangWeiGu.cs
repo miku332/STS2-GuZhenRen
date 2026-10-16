@@ -21,11 +21,6 @@ public sealed class FangWeiGu : GuZhenRenCardTemplate
 
     public override IEnumerable<CardTag> Tags => [GuZhenRenTags.BianHuaDao];
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CardKeyword.Exhaust
-    ];
-
     public FangWeiGu()
         : base(2, CardType.Skill, CardRarity.Rare, TargetType.None, true)
     {
