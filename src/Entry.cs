@@ -23,7 +23,7 @@ namespace GuZhenRen;
 public static class Entry
 {
     public const string ModId = "GuZhenRen";
-    public const string Version = "0.7.3";
+    public const string Version = "0.7.4";
 
     public static readonly Logger Logger = RitsuLibFramework.CreateLogger(ModId);
 
