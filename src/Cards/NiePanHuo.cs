@@ -44,6 +44,9 @@ public sealed class NiePanHuo : AbstractShaZhaoCard
         var damage = Math.Max(0m, hpBefore - 1m);
         if (damage > 0)
         {
+            VfxCmd.PlayOnCreatureCenter(
+                Owner.Creature,
+                "vfx/vfx_bloody_impact");
             await CreatureCmd.Damage(
                 choiceContext,
                 Owner.Creature,
