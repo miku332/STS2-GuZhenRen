@@ -24,6 +24,8 @@ public abstract class AbstractXuYingCard : GuZhenRenCardTemplate, IProbabilityCa
 {
     private static readonly ConditionalWeakTable<CardPlay, ProcessedCardPlayMarker>
         ProcessedCardPlays = new();
+    private static readonly ConditionalWeakTable<CardPlay, GeneratedShadowSet>
+        ShadowsGeneratedByCardPlay = new();
     private static int _nestedXuYingEffectDepth;
 
     protected abstract int ChancePercent { get; }
@@ -85,6 +87,7 @@ public abstract class AbstractXuYingCard : GuZhenRenCardTemplate, IProbabilityCa
             .Cards
             .OfType<AbstractXuYingCard>()
             .Where(shadow => shadow.CanTriggerFrom(cardPlay))
+            .Where(shadow => !WasGeneratedBy(shadow, cardPlay))
             .Where(shadow => ProbabilitySystem.Roll(
                 shadow,
                 shadow.DynamicVars["Chance"].BaseValue))
@@ -145,6 +148,24 @@ public abstract class AbstractXuYingCard : GuZhenRenCardTemplate, IProbabilityCa
             0m,
             100m);
     }
+
+    internal static void MarkGeneratedBy(
+        AbstractXuYingCard shadow,
+        CardPlay sourceCardPlay)
+    {
+        ShadowsGeneratedByCardPlay
+            .GetOrCreateValue(sourceCardPlay)
+            .Cards
+            .Add(shadow);
+    }
+
+    private static bool WasGeneratedBy(
+        AbstractXuYingCard shadow,
+        CardPlay sourceCardPlay) =>
+        ShadowsGeneratedByCardPlay.TryGetValue(
+            sourceCardPlay,
+            out var generatedShadows)
+        && generatedShadows.Cards.Contains(shadow);
 
     private bool CanTriggerFrom(CardPlay cardPlay) =>
         Pile?.Type == PileType.Hand
@@ -341,4 +362,9 @@ public abstract class AbstractXuYingCard : GuZhenRenCardTemplate, IProbabilityCa
     }
 
     private sealed class ProcessedCardPlayMarker;
+
+    private sealed class GeneratedShadowSet
+    {
+        public HashSet<AbstractXuYingCard> Cards { get; } = [];
+    }
 }

@@ -55,6 +55,7 @@ public sealed class WanWo : AbstractShaZhaoCard
             shadow.UpgradeInternal();
             shadow.FinalizeUpgradeInternal();
 
+            AbstractXuYingCard.MarkGeneratedBy(shadow, cardPlay);
             await CardPileCmd.AddGeneratedCardToCombat(
                 shadow,
                 PileType.Hand,

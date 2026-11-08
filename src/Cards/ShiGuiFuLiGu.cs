@@ -63,6 +63,7 @@ public sealed class ShiGuiFuLiGu : GuZhenRenCardTemplate
             shadow.FinalizeUpgradeInternal();
         }
 
+        AbstractXuYingCard.MarkGeneratedBy(shadow, cardPlay);
         await CardPileCmd.AddGeneratedCardToCombat(
             shadow,
             PileType.Hand,
