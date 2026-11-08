@@ -35,6 +35,7 @@ public sealed class HuangSha : GuZhenRenCardTemplate
     {
         if (Owner.Creature.GetPower<HuaShaPower>() is null)
         {
+            VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_sandy_impact");
             await PowerCmd.Apply<HuaShaPower>(
                 choiceContext,
                 Owner.Creature,

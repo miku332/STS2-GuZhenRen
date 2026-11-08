@@ -51,13 +51,13 @@ public sealed class LuanFangHunXiangWu : AbstractShaZhaoCard, IProbabilityCard
             this,
             DynamicVars["Chance"].BaseValue);
 
-        foreach (var enemy in CombatState.HittableEnemies.ToList())
-        {
-            if (!enemy.IsAlive)
-            {
-                continue;
-            }
+        var enemies = CombatState.HittableEnemies
+            .Where(enemy => enemy.IsAlive)
+            .ToList();
+        VfxCmd.PlayOnCreatureCenters(enemies, "vfx/vfx_gaze");
 
+        foreach (var enemy in enemies)
+        {
             await CreatureCmd.Stun(enemy);
             if (chance > 0)
             {

@@ -36,6 +36,7 @@ public sealed class WuZuNiao : GuZhenRenCardTemplate
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_adrenaline");
         await PowerCmd.Apply<FeiXingPower>(
             choiceContext,
             Owner.Creature,

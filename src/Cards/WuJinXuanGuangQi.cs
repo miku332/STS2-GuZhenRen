@@ -45,7 +45,12 @@ public sealed class WuJinXuanGuangQi : AbstractShaZhaoCard
     {
         ArgumentNullException.ThrowIfNull(CombatState);
 
-        foreach (var enemy in CombatState.HittableEnemies.ToList())
+        var enemies = CombatState.HittableEnemies
+            .Where(enemy => enemy.IsAlive)
+            .ToList();
+        VfxCmd.PlayOnCreatureCenters(enemies, "vfx/vfx_attack_lightning");
+
+        foreach (var enemy in enemies)
         {
             if (enemy.GetPower<SlowPower>() is null)
             {

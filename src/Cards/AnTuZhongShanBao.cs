@@ -117,6 +117,7 @@ public sealed class AnTuZhongShanBao : AbstractGuWuCard
     private async Task UseJiTuChengShan(CardPlay cardPlay)
     {
         var count = CountTuDaoCards(PileType.Hand);
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_sandy_impact");
         for (var i = 0; i < count; i++)
         {
             await CreatureCmd.GainBlock(
@@ -130,6 +131,7 @@ public sealed class AnTuZhongShanBao : AbstractGuWuCard
 
     private void UseRuTuWeiAn()
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_sandy_impact");
         var enchantment = ModelDb.Enchantment<HuaShiEnchantment>();
         foreach (var card in PileType.Hand.GetPile(Owner).Cards.ToList())
         {
@@ -155,6 +157,7 @@ public sealed class AnTuZhongShanBao : AbstractGuWuCard
             return;
         }
 
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_sandy_impact");
         await CardPileCmd.Add(
             cards,
             PileType.Draw,
@@ -179,6 +182,7 @@ public sealed class AnTuZhongShanBao : AbstractGuWuCard
 
         BuDongRuShanUsed = true;
 
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_sandy_impact");
         await CreatureCmd.GainBlock(
             Owner.Creature,
             30,

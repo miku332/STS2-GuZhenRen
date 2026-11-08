@@ -44,6 +44,9 @@ public sealed class LiaoYuanHuo : GuZhenRenCardTemplate
         ArgumentNullException.ThrowIfNull(CombatState);
 
         var times = (int)DynamicVars["Times"].BaseValue;
+        VfxCmd.PlayOnCreatureCenters(
+            CombatState.HittableEnemies.Where(enemy => enemy.IsAlive).ToList(),
+            "vfx/vfx_fire_burst");
         for (var i = 0; i < times; i++)
         {
             foreach (var enemy in CombatState.HittableEnemies.ToList())
