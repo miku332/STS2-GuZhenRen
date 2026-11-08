@@ -47,6 +47,7 @@ public sealed class XueRanZhengPao : AbstractShaZhaoCard
     {
         var block = DynamicVars.GetComputedValue("Block");
 
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_bloody_impact");
         await CreatureCmd.Damage(
             choiceContext,
             Owner.Creature,

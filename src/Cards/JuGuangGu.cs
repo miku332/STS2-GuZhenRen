@@ -69,6 +69,7 @@ public sealed class JuGuangGu : GuZhenRenCardTemplate
 
         if (amount > 0)
         {
+            VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_starry_impact");
             await ShanYaoPower.Apply(
                 choiceContext,
                 cardPlay.Card.Owner.Creature,

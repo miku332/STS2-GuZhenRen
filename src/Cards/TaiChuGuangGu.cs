@@ -44,6 +44,10 @@ public sealed class TaiChuGuangGu : GuZhenRenCardTemplate
         CardPlay cardPlay)
     {
         var owner = Owner.Creature;
+        VfxCmd.PlayOnCreatureCenter(owner, "vfx/vfx_starry_impact");
+        VfxCmd.PlayOnCreatureCenters(
+            CombatState!.HittableEnemies.Where(enemy => enemy.IsAlive).ToList(),
+            "vfx/vfx_starry_impact");
 
         await ShanYaoPower.Apply(
             choiceContext,

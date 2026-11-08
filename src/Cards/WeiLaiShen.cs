@@ -37,6 +37,7 @@ public sealed class WeiLaiShen : AbstractShaZhaoCard
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_starry_impact");
         UpgradeCombatCards();
 
         var deckCard = DeckVersion as WeiLaiShen;
