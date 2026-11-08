@@ -44,6 +44,7 @@ public sealed class GuangGu : GuZhenRenCardTemplate
         CardPlay cardPlay)
     {
         var owner = cardPlay.Card.Owner.Creature;
+        VfxCmd.PlayOnCreatureCenter(owner, "vfx/vfx_starry_impact");
 
         await ShanYaoPower.Apply(
             choiceContext,

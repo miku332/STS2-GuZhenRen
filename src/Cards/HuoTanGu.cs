@@ -56,7 +56,12 @@ public sealed class HuoTanGu : GuZhenRenCardTemplate
             return;
         }
 
-        foreach (var enemy in CombatState.HittableEnemies.ToList())
+        var enemies = CombatState.HittableEnemies
+            .Where(enemy => enemy.IsAlive)
+            .ToList();
+        VfxCmd.PlayOnCreatureCenters(enemies, "vfx/vfx_fire_burst");
+
+        foreach (var enemy in enemies)
         {
             await PowerCmd.Apply<FenShaoPower>(
                 choiceContext,

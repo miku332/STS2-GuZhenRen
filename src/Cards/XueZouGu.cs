@@ -38,6 +38,7 @@ public sealed class XueZouGu : GuZhenRenCardTemplate
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_bloody_impact");
         await CreatureCmd.Damage(
             choiceContext,
             Owner.Creature,

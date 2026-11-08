@@ -41,7 +41,12 @@ public sealed class TaiGuangGu : GuZhenRenCardTemplate
     {
         ArgumentNullException.ThrowIfNull(CombatState);
 
-        foreach (var enemy in CombatState.HittableEnemies.ToList())
+        var enemies = CombatState.HittableEnemies
+            .Where(enemy => enemy.IsAlive)
+            .ToList();
+        VfxCmd.PlayOnCreatureCenters(enemies, "vfx/vfx_starry_impact");
+
+        foreach (var enemy in enemies)
         {
             await PowerCmd.Apply<TaiGuRongYaoZhiGuangPower>(
                 choiceContext,

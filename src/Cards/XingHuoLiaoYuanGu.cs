@@ -44,6 +44,7 @@ public sealed class XingHuoLiaoYuanGu : GuZhenRenCardTemplate
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
+        VfxCmd.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_fire_burning");
         await PowerCmd.Apply<FenShaoPower>(
             choiceContext,
             cardPlay.Target,
