@@ -36,6 +36,7 @@ public sealed class TianYuanBaoLian : GuZhenRenCardTemplate
         var energy = (int)DynamicVars["Energy"].BaseValue;
         if (energy > 0)
         {
+            VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_adrenaline");
             await PlayerCmd.GainEnergy(energy, Owner);
             DynamicVars["Energy"].BaseValue = Math.Max(0, energy - 1);
         }

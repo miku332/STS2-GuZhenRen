@@ -33,6 +33,7 @@ public sealed class XuePiaoLiu : AbstractShaZhaoCard
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_bloody_impact");
         await PowerCmd.Apply<XuePiaoLiuPower>(
             choiceContext,
             Owner.Creature,

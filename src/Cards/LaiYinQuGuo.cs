@@ -56,6 +56,7 @@ public sealed class LaiYinQuGuo : AbstractShaZhaoCard
             return;
         }
 
+        VfxCmd.PlayOnCreatureCenters(enemies, "vfx/vfx_starry_impact");
         foreach (var fruit in fruits)
         {
             var target = Owner.RunState.Rng.CombatTargets.NextItem(enemies);
