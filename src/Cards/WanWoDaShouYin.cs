@@ -59,7 +59,7 @@ public sealed class WanWoDaShouYin : AbstractShaZhaoCard
         await DamageCmd.Attack(DynamicVars.GetComputedValue("CalculatedDamage"))
             .FromCard(this, cardPlay)
             .TargetingAllOpponents(CombatState)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_heavy_blunt")
             .Execute(choiceContext);
     }
 }

@@ -68,7 +68,7 @@ public sealed class ShangFangJieWa : AbstractShaZhaoCard
         await DamageCmd.Attack(DynamicVars.GetComputedValue("CalculatedDamage"))
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_heavy_blunt")
             .Execute(choiceContext);
     }
 

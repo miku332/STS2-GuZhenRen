@@ -73,7 +73,7 @@ public sealed class ShaGu : AbstractBenMingGuCard
         await DamageCmd.Attack(DynamicVars.GetComputedValue("Damage"))
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_bloody_impact")
             .Execute(choiceContext);
     }
 

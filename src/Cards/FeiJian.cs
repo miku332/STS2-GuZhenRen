@@ -58,7 +58,7 @@ public sealed class FeiJian : GuZhenRenCardTemplate
             await DamageCmd.Attack(damage)
                 .FromCard(this, cardPlay)
                 .Targeting(target)
-                .WithHitFx("vfx/vfx_attack_slash")
+                .WithHitFx("vfx/vfx_flying_slash")
                 .Execute(choiceContext);
 
             damage /= 2;

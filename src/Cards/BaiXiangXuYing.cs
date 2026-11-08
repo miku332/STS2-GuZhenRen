@@ -40,7 +40,7 @@ public sealed class BaiXiangXuYing : AbstractXuYingCard
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, triggerCardPlay)
             .Targeting(triggerCardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_heavy_blunt")
             .Execute(choiceContext);
 
         await PowerCmd.Apply<StrengthPower>(

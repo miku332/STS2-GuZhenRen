@@ -44,7 +44,7 @@ public sealed class JianLangSanDie : AbstractShaZhaoCard
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
                 .FromCard(this, cardPlay)
                 .TargetingAllOpponents(CombatState)
-                .WithHitFx("vfx/vfx_attack_slash")
+                .WithHitFx("vfx/vfx_giant_horizontal_slash")
                 .Execute(choiceContext);
 
             foreach (var enemy in CombatState.HittableEnemies.ToList())

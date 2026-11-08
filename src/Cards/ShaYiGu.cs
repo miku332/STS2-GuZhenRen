@@ -45,7 +45,7 @@ public sealed class ShaYiGu : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .TargetingAllOpponents(CombatState)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_flying_slash")
             .Execute(choiceContext);
 
         if (enemyCount > 0)

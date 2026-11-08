@@ -52,7 +52,7 @@ public sealed class BaiXiangYuanLiGu : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_heavy_blunt")
             .Execute(choiceContext);
 
         await PowerCmd.Apply<StrengthPower>(

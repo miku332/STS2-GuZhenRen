@@ -43,7 +43,7 @@ public sealed class JianDun : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_flying_slash")
             .Execute(choiceContext);
 
         await PowerCmd.Apply<JianDunPower>(
