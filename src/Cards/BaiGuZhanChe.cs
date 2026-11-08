@@ -71,6 +71,9 @@ public sealed class BaiGuZhanChe : AbstractGuWuCard
         var damage = Owner.Creature.Block;
         if (damage > 0)
         {
+            VfxCmd.PlayOnCreatureCenters(
+                enemies,
+                "vfx/vfx_rock_shatter");
             foreach (var enemy in enemies)
             {
                 await CreatureCmd.Damage(

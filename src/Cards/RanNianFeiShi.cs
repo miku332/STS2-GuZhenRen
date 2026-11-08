@@ -192,7 +192,7 @@ public sealed class RanNianFeiShi : AbstractShaZhaoCard
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, null)
             .Targeting(target)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_rock_shatter")
             .Execute(choiceContext);
 
         if (!target.IsAlive)
