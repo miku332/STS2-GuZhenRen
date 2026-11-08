@@ -53,7 +53,7 @@ public sealed class FeiXiongZhiLiGu : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this)
             .TargetingAllOpponents(CombatState)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_heavy_blunt")
             .Execute(choiceContext);
 
         foreach (var enemy in CombatState.HittableEnemies.ToList())

@@ -51,7 +51,7 @@ public sealed class AnQiSha : AbstractShaZhaoCard
         await DamageCmd.Attack(damage)
             .FromCard(this)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_dagger_throw")
             .Execute(choiceContext);
     }
 }

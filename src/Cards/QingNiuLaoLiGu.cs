@@ -50,7 +50,7 @@ public sealed class QingNiuLaoLiGu : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_heavy_blunt")
             .Execute(choiceContext);
 
         var shadow = CombatState.CreateCard<NiuLiXuYing>(Owner);

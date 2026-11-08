@@ -69,7 +69,7 @@ public sealed class JinGangNian : GuZhenRenCardTemplate
             .WithHitCount(hitCount)
             .FromCard(this)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_starry_impact")
             .Execute(choiceContext);
     }
 

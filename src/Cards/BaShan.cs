@@ -58,7 +58,7 @@ public sealed class BaShan : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.GetComputedValue("Damage"))
             .FromCard(this)
             .TargetingAllOpponents(CombatState)
-            .WithHitFx("vfx/vfx_attack_blunt")
+            .WithHitFx("vfx/vfx_heavy_blunt")
             .Execute(choiceContext);
     }
 

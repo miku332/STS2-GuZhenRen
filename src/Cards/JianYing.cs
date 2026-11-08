@@ -81,7 +81,7 @@ public sealed class JianYing : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this)
             .Targeting(target)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_flying_slash")
             .Execute(choiceContext);
     }
 

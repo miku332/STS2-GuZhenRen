@@ -51,7 +51,7 @@ public sealed class JuChiJinWu : GuZhenRenCardTemplate
             .FromCard(this)
             .Targeting(cardPlay.Target)
             .WithHitCount(hits)
-            .WithHitFx("vfx/vfx_attack_slash", null, null)
+            .WithHitFx("vfx/vfx_flying_slash", null, null)
             .Execute(choiceContext);
 
         if (hits > 0)

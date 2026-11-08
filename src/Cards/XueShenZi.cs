@@ -84,7 +84,7 @@ public sealed class XueShenZi : GuZhenRenCardTemplate
         await DamageCmd.Attack(DynamicVars.GetComputedValue("Damage"))
             .FromCard(this)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_bloody_impact")
             .Execute(choiceContext);
 
         GrowLinkedCards((int)DynamicVars["DamageGrowth"].BaseValue);

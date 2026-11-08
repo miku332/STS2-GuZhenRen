@@ -59,7 +59,7 @@ public sealed class BaMianWeiFengGu : GuZhenRenCardTemplate
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
                 .FromCard(this)
                 .TargetingAllOpponents(CombatState)
-                .WithHitFx("vfx/vfx_attack_slash")
+                .WithHitFx("vfx/vfx_flying_slash")
                 .Execute(choiceContext);
         }
     }

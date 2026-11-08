@@ -58,7 +58,7 @@ public sealed class WuZhiQuanXinJian : AbstractShaZhaoCard
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this)
             .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_giant_horizontal_slash")
             .Execute(choiceContext);
 
         DynamicVars.Damage.BaseValue *= DynamicVars["Multiplier"].BaseValue;
