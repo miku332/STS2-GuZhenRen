@@ -103,6 +103,9 @@ public sealed class ZhuMoBang : AbstractGuWuCard
 
     private async Task UseZhenCha(PlayerChoiceContext choiceContext)
     {
+        VfxCmd.PlayOnCreatureCenters(
+            CombatState!.HittableEnemies.Where(enemy => enemy.IsAlive).ToList(),
+            "vfx/vfx_gaze");
         if (Owner.Creature.GetPower<XueYuanPower>() is null)
         {
             await PowerCmd.Apply<XueYuanPower>(
@@ -126,6 +129,9 @@ public sealed class ZhuMoBang : AbstractGuWuCard
 
     private async Task UseGongFa(PlayerChoiceContext choiceContext)
     {
+        VfxCmd.PlayOnCreatureCenters(
+            CombatState!.HittableEnemies.Where(enemy => enemy.IsAlive).ToList(),
+            "vfx/vfx_bloody_impact");
         foreach (var enemy in CombatState!.HittableEnemies.Where(enemy => enemy.IsAlive).ToList())
         {
             var hits = (int)Math.Max(0, enemy.GetPower<XueYuanMarkPower>()?.Amount ?? 0);
@@ -144,6 +150,7 @@ public sealed class ZhuMoBang : AbstractGuWuCard
 
     private async Task UseHuiFu(PlayerChoiceContext choiceContext)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_cross_heal");
         decimal totalDrained = 0;
         foreach (var enemy in CombatState!.HittableEnemies.Where(enemy => enemy.IsAlive).ToList())
         {

@@ -76,6 +76,11 @@ public sealed class HuoGu : AbstractBenMingGuCard
             static _ => true,
             this)).ToList();
 
+        if (selectedCards.Count > 0)
+        {
+            VfxCmd.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_fire_burning");
+        }
+
         foreach (var selected in selectedCards)
         {
             await CardCmd.Exhaust(choiceContext, selected);

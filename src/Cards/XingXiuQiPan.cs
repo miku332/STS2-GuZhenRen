@@ -67,6 +67,7 @@ public sealed class XingXiuQiPan : AbstractGuWuCard
         switch (selected)
         {
             case OptionFangHuXingXiuQiPan:
+                VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_adrenaline");
                 await PowerCmd.Apply<XingLuoQiBuPower>(
                     choiceContext,
                     Owner.Creature,
@@ -76,6 +77,9 @@ public sealed class XingXiuQiPan : AbstractGuWuCard
                 break;
 
             case OptionZhenChaXingXiuQiPan:
+                VfxCmd.PlayOnCreatureCenters(
+                    CombatState.HittableEnemies.Where(enemy => enemy.IsAlive).ToList(),
+                    "vfx/vfx_gaze");
                 foreach (var enemy in CombatState.HittableEnemies.Where(enemy => enemy.IsAlive))
                 {
                     await PowerCmd.Apply<BuMieXingBiaoPower>(
@@ -88,6 +92,7 @@ public sealed class XingXiuQiPan : AbstractGuWuCard
                 break;
 
             case OptionTuiSuanXingXiuQiPan:
+                VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_starry_impact");
                 await PowerCmd.Apply<NianPower>(
                     choiceContext,
                     Owner.Creature,
@@ -101,6 +106,7 @@ public sealed class XingXiuQiPan : AbstractGuWuCard
                     && TengNuoUsedByPlayer.Add(Owner.NetId))
                 {
                     TengNuoUsed = true;
+                    VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_adrenaline");
                     await PowerCmd.Apply<TengNuoExtraTurnPower>(
                         choiceContext,
                         Owner.Creature,

@@ -174,6 +174,7 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
             context.PlayerChoiceContext,
             owner,
             context.Message);
+        PlayPositiveEffectVfx(owner, context.Message.PositiveOutcome);
         await ApplyNegativeEffect(
             context.PlayerChoiceContext,
             owner,
@@ -183,6 +184,24 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
         if (escapeAfterEffects && owner.Creature.IsAlive)
         {
             await EscapeCombat(owner);
+        }
+    }
+
+    private static void PlayPositiveEffectVfx(
+        Player owner,
+        AiQingPositiveOutcome outcome)
+    {
+        var vfxPath = outcome switch
+        {
+            AiQingPositiveOutcome.Card => "vfx/vfx_starry_impact",
+            AiQingPositiveOutcome.Relic => "vfx/vfx_gaze",
+            AiQingPositiveOutcome.Heal => "vfx/vfx_cross_heal",
+            AiQingPositiveOutcome.Escape => "vfx/vfx_adrenaline",
+            _ => null
+        };
+        if (vfxPath is not null)
+        {
+            VfxCmd.PlayOnCreatureCenter(owner.Creature, vfxPath);
         }
     }
 

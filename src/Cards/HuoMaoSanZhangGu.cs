@@ -40,6 +40,9 @@ public sealed class HuoMaoSanZhangGu : GuZhenRenCardTemplate
 
         if (IsUpgraded)
         {
+            VfxCmd.PlayOnCreatureCenters(
+                CombatState.HittableEnemies.Where(enemy => enemy.IsAlive).ToList(),
+                "vfx/vfx_fire_burst");
             foreach (var enemy in CombatState.HittableEnemies.ToList())
             {
                 await PowerCmd.Apply<FenShaoPower>(
