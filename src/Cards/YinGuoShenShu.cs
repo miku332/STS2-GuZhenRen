@@ -35,6 +35,7 @@ public sealed class YinGuoShenShu : AbstractShaZhaoCard
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_starry_impact");
         await PowerCmd.Apply<YinPower>(
             choiceContext,
             Owner.Creature,

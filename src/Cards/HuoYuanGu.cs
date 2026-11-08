@@ -59,6 +59,7 @@ public sealed class HuoYuanGu : GuZhenRenCardTemplate
         await CardCmd.Exhaust(choiceContext, selected);
 
         ArgumentNullException.ThrowIfNull(CombatState);
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_fire_burst");
 
         for (var i = 0; i < (int)DynamicVars["Cards"].BaseValue; i++)
         {

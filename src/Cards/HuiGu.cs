@@ -64,6 +64,7 @@ public sealed class HuiGu : GuZhenRenCardTemplate
             return;
         }
 
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_gaze");
         foreach (var card in selected)
         {
             card.SetToFreeThisTurn();

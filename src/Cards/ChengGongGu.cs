@@ -56,6 +56,11 @@ public sealed class ChengGongGu : GuZhenRenCardTemplate
             Owner,
             new CardSelectorPrefs(SelectionScreenPrompt, 1))).FirstOrDefault();
 
+        if (selected is not null)
+        {
+            VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_gaze");
+        }
+
         switch (selected)
         {
             case OptionCaiFu:

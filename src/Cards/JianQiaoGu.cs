@@ -63,6 +63,7 @@ public sealed class JianQiaoGu : GuZhenRenCardTemplate
             return;
         }
 
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_flying_slash");
         selected.GetOrCreateCapability<JianQiaoGuModifierCapability>();
         await CardPileCmd.Add(
             selected,

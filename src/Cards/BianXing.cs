@@ -35,6 +35,7 @@ public sealed class BianXing : AbstractBenMingGuCard
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_starry_impact");
         await PowerCmd.Apply<BianHuaDaoDaoHenPower>(
             choiceContext,
             Owner.Creature,

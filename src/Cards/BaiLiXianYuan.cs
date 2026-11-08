@@ -36,6 +36,7 @@ public sealed class BaiLiXianYuan : GuZhenRenCardTemplate
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_adrenaline");
         await PlayerCmd.GainEnergy(
             (int)DynamicVars["Energy"].BaseValue,
             Owner);
