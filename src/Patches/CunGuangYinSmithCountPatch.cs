@@ -3,6 +3,7 @@ using GuZhenRen.Relics;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.RestSite;
+using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Patching.Models;
 
 namespace GuZhenRen.Patches;
@@ -23,21 +24,24 @@ public sealed class CunGuangYinSmithCountPatch : IPatchMethod
     public static ModPatchTarget[] GetTargets() =>
     [
         new ModPatchTarget(
-            typeof(SmithRestSiteOption),
-            nameof(SmithRestSiteOption.SmithCount),
+            typeof(RestSiteOption),
+            nameof(RestSiteOption.Description),
             Type.EmptyTypes,
             MethodType.Getter)
     ];
 
-    public static bool Prefix(SmithRestSiteOption __instance, ref int __result)
+    public static bool Prefix(RestSiteOption __instance, ref LocString __result)
     {
-        if (OwnerProperty.GetValue(__instance) is not Player player
+        if (__instance is not SmithRestSiteOption
+            || !__instance.IsEnabled
+            || OwnerProperty.GetValue(__instance) is not Player player
             || player.GetRelic<CunGuangYin>() is null)
         {
             return true;
         }
 
-        __result = 2;
+        __result = new LocString("rest_site_ui", "GU_ZHEN_REN_CUN_GUANG_YIN_SMITH.description");
+        __result.Add("Amount", Math.Min(2, player.Deck.UpgradableCardCount));
         return false;
     }
 }

@@ -51,7 +51,7 @@ public sealed class GuangYinFeiRen : AbstractShaZhaoCard
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        await CreatureCmd.Kill(cardPlay.Target);
+        await CreatureCmd.Kill(cardPlay.Target, this);
         await ConsumeUse();
     }
 

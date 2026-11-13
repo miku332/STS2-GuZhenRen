@@ -46,7 +46,7 @@ public sealed class HunDun : GuZhenRenCardTemplate
     protected override async Task OnTurnEndInHand(
         PlayerChoiceContext choiceContext)
     {
-        await CreatureCmd.Kill(Owner.Creature);
+        await CreatureCmd.Kill(Owner.Creature, this);
     }
 
     public override async Task AfterCardExhausted(

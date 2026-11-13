@@ -612,6 +612,7 @@ public sealed class LongGong : ModMonsterTemplate
     public override async Task AfterDeath(
         PlayerChoiceContext choiceContext,
         Creature creature,
+        CardModel? source,
         bool wasRemovalPrevented,
         float deathAnimLength)
     {
@@ -630,7 +631,7 @@ public sealed class LongGong : ModMonsterTemplate
             .ToList();
         if (remainingEnemies.Count > 0)
         {
-            await CreatureCmd.Kill(remainingEnemies, force: true);
+            await CreatureCmd.Kill(remainingEnemies, source, force: true);
         }
     }
 

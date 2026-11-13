@@ -54,7 +54,7 @@ public sealed class HeiHuo : GuZhenRenCardTemplate
             choiceContext,
             Owner.Creature,
             DynamicVars["TurnEndMaxHpLoss"].BaseValue,
-            true);
+            this);
     }
 
     public override async Task AfterCardExhausted(
@@ -71,6 +71,6 @@ public sealed class HeiHuo : GuZhenRenCardTemplate
             choiceContext,
             Owner.Creature,
             DynamicVars["ExhaustMaxHpLoss"].BaseValue,
-            true);
+            this);
     }
 }

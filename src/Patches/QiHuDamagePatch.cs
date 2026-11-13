@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Patching.Models;
@@ -24,34 +25,42 @@ public sealed class QiHuDamagePatch : IPatchMethod
             nameof(CreatureCmd.Damage),
             [
                 typeof(PlayerChoiceContext),
-                typeof(IEnumerable<Creature>),
+                typeof(IEnumerable<DamageTargetData>),
                 typeof(decimal),
                 typeof(ValueProp),
                 typeof(Creature),
                 typeof(CardModel),
-                typeof(CardPlay)
+                typeof(CardPlay),
+                typeof(ModifyDamageHookType)
             ])
     ];
 
-    public static void Prefix(ref IEnumerable<Creature> targets)
+    public static void Prefix(ref IEnumerable<DamageTargetData>? targetData)
     {
-        var originalTargets = targets.ToList();
-        var redirectedTargets = new List<Creature>(originalTargets.Count);
+        if (targetData is null)
+        {
+            return;
+        }
+
+        var originalTargets = targetData.ToList();
+        var redirectedTargets = new List<DamageTargetData>(originalTargets.Count);
         var changed = false;
 
-        foreach (var target in originalTargets)
+        foreach (var data in originalTargets)
         {
-            if (QiHuState.TryRedirectDamage(target, out var redirectedTarget))
+            if (QiHuState.TryRedirectDamage(data.target, out var redirectedTarget))
             {
                 changed = true;
             }
 
-            redirectedTargets.Add(redirectedTarget);
+            var redirectedData = data;
+            redirectedData.target = redirectedTarget;
+            redirectedTargets.Add(redirectedData);
         }
 
         if (changed)
         {
-            targets = redirectedTargets;
+            targetData = redirectedTargets;
         }
     }
 }

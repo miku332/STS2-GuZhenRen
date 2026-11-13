@@ -178,7 +178,8 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
         await ApplyNegativeEffect(
             context.PlayerChoiceContext,
             owner,
-            context.Message.NegativeOutcome);
+            context.Message.NegativeOutcome,
+            card);
         await CardCmd.Exhaust(context.PlayerChoiceContext, card);
 
         if (escapeAfterEffects && owner.Creature.IsAlive)
@@ -229,7 +230,8 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
     private static async Task ApplyNegativeEffect(
         PlayerChoiceContext choiceContext,
         Player owner,
-        AiQingNegativeOutcome outcome)
+        AiQingNegativeOutcome outcome,
+        CardModel source)
     {
         switch (outcome)
         {
@@ -248,7 +250,7 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
                     choiceContext,
                     owner.Creature,
                     3m,
-                    true);
+                    source);
                 break;
             case AiQingNegativeOutcome.Strength:
                 await PowerCmd.Apply<StrengthPower>(

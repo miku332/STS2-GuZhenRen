@@ -123,7 +123,7 @@ public sealed class TouSheng : ModRelicTemplate, IModRightClickableRelic
                 new ThrowingPlayerChoiceContext(),
                 enemy,
                 Math.Min(StealAmount, oldMaxHp),
-                false);
+                null);
             stolen += oldMaxHp - enemy.MaxHp;
         }
 

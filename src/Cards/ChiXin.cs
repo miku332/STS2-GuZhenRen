@@ -40,7 +40,7 @@ public sealed class ChiXin : AbstractShaZhaoCard
             return;
         }
 
-        await CreatureCmd.Kill(cardPlay.Target);
+        await CreatureCmd.Kill(cardPlay.Target, this);
         if (cardPlay.Target.IsAlive || !Owner.Creature.IsAlive)
         {
             return;

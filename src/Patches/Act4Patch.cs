@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Encounters;
-using MegaCrit.Sts2.Core.Models.Singleton;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
@@ -31,8 +30,6 @@ public static class Act4Patch
         AccessTools.Field(typeof(NMapScreen), "_paths");
     private static readonly FieldInfo? PathsContainerField =
         AccessTools.Field(typeof(NMapScreen), "_pathsContainer");
-    private static readonly FieldInfo? DistYField =
-        AccessTools.Field(typeof(NMapScreen), "_distY");
     private static readonly MethodInfo? DrawPathsMethod =
         AccessTools.Method(typeof(NMapScreen), "DrawPaths");
 
@@ -137,7 +134,6 @@ public static class Act4Patch
 
         const float startY = 800f;
         const float roomSpacing = 550f;
-        DistYField?.SetValue(__instance, roomSpacing);
 
         foreach (var point in map.GetAllMapPoints()
                      .Append(map.StartingMapPoint)
@@ -172,7 +168,8 @@ public static class Act4Patch
             [nodes[map.BossMapPoint.coord], map.BossMapPoint]);
     }
 
-    [HarmonyPatch(typeof(ActModel), nameof(ActModel.GenerateRooms))]
+    [HarmonyPatch(typeof(ActModel), nameof(ActModel.GenerateRooms),
+        [typeof(Rng), typeof(MegaCrit.Sts2.Core.Unlocks.UnlockState), typeof(bool), typeof(bool)])]
     [HarmonyPostfix]
     public static void PostfixGenerateRooms(ActModel __instance)
     {

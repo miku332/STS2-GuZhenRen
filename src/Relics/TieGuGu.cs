@@ -33,7 +33,7 @@ public sealed class TieGuGu : ModRelicTemplate
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,
             MaxHpLoss,
-            false);
+            null);
     }
 
     public override async Task BeforeCombatStart()

@@ -7,6 +7,7 @@ using GuZhenRen.Patches;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Context;
@@ -98,7 +99,7 @@ internal static class BenMingGuSelectionCoordinator
         var rng = new Rng(
             player.RunState.Rng.Seed,
             $"guzhenren_ben_ming_gu_{player.NetId}");
-        rng.Shuffle(pool);
+        pool.StableShuffle(rng);
         return pool.Take(3).ToList();
     }
 
@@ -208,7 +209,7 @@ internal static class BenMingGuSelectionCoordinator
                 choiceContext,
                 player.Creature,
                 maxHpLoss,
-                false);
+                null);
         }
 
         var card = player.RunState.CreateCard(selected, player);

@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Patching.Models;
 
 namespace GuZhenRen.Patches;
@@ -18,11 +19,12 @@ public sealed class QiHuKillPatch : IPatchMethod
         new ModPatchTarget(
             typeof(CreatureCmd),
             nameof(CreatureCmd.Kill),
-            [typeof(Creature), typeof(bool)])
+            [typeof(Creature), typeof(CardModel), typeof(bool)])
     ];
 
     public static bool Prefix(
         Creature creature,
+        CardModel? cardSource,
         bool force,
         ref Task __result)
     {
@@ -32,7 +34,7 @@ public sealed class QiHuKillPatch : IPatchMethod
             return true;
         }
 
-        __result = CreatureCmd.Kill(protector);
+        __result = CreatureCmd.Kill(protector, cardSource);
         return false;
     }
 }

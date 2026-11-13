@@ -35,7 +35,7 @@ public sealed class MuMeiGuPower : ModPowerTemplate
             new ThrowingPlayerChoiceContext(),
             Owner,
             maxHpLoss,
-            false);
+            null);
     }
 
     public override async Task AfterSideTurnEnd(

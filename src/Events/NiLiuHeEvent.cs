@@ -236,7 +236,7 @@ public sealed class NiLiuHeEvent : ModEventTemplate
                     new ThrowingPlayerChoiceContext(),
                     Owner!.Creature,
                     DynamicVars["MaxHpLoss"].BaseValue,
-                    false);
+                    null);
                 break;
             case "DODGE":
                 await AddInjury();

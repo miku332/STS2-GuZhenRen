@@ -60,6 +60,7 @@ public sealed class ShaZhaoMerchantPoolPatch : IPatchMethod
             [
                 typeof(Player),
                 typeof(IEnumerable<CardModel>),
+                typeof(IEnumerable<CardModel>),
                 typeof(CardType)
             ]),
         new ModPatchTarget(
@@ -67,6 +68,7 @@ public sealed class ShaZhaoMerchantPoolPatch : IPatchMethod
             nameof(CardFactory.CreateForMerchant),
             [
                 typeof(Player),
+                typeof(IEnumerable<CardModel>),
                 typeof(IEnumerable<CardModel>),
                 typeof(CardRarity)
             ])

@@ -19,7 +19,7 @@ public sealed class KillerMoveRelicRowPatch : IPatchMethod
     private static readonly MethodInfo? UpdateNavigationMethod =
         typeof(NRelicInventory).GetMethod(
             "UpdateNavigation",
-            BindingFlags.Instance | BindingFlags.NonPublic);
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
     public static string PatchId => "killer-move-relic-row";
 

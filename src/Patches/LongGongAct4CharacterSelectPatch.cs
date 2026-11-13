@@ -80,8 +80,7 @@ internal static partial class LongGongAct4CharacterSelectPatch
         nameof(NCharacterSelectScreen.SelectCharacter))]
     [HarmonyPostfix]
     private static void PostfixSelectCharacter(
-        NCharacterSelectScreen __instance,
-        CharacterModel characterModel)
+        NCharacterSelectScreen __instance)
     {
         RefreshVisibility(__instance);
     }

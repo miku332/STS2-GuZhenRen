@@ -1,6 +1,7 @@
 using GuZhenRen.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Patching.Models;
 
 namespace GuZhenRen.Patches;
@@ -19,7 +20,7 @@ public sealed class YongShengKillPatch : IPatchMethod
         new ModPatchTarget(
             typeof(CreatureCmd),
             nameof(CreatureCmd.Kill),
-            [typeof(Creature), typeof(bool)])
+            [typeof(Creature), typeof(CardModel), typeof(bool)])
     ];
 
     public static bool Prefix(
