@@ -57,7 +57,7 @@ public sealed class WoLi : GuZhenRenCardTemplate
         var shadow = CombatState.CreateCard<WoLiXuYing>(Owner);
         if (IsUpgraded)
         {
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
         }
 

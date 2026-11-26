@@ -56,7 +56,7 @@ internal static class BenMingGuRankProtection
     {
         while (benMingGu.Rank < targetRank && benMingGu.IsUpgradable)
         {
-            benMingGu.UpgradeInternal();
+            benMingGu.UpgradeInternal(silent: false);
             benMingGu.FinalizeUpgradeInternal();
         }
     }
@@ -121,7 +121,7 @@ public sealed class BenMingGuPersistentDowngradePatch : IPatchMethod
         card.Owner.RunState.CurrentMapPointHistoryEntry?
             .GetEntry(card.Owner.NetId)
             .DowngradedCards.Add(card.Id);
-        benMingGu.DowngradeInternal();
+        benMingGu.RemoveAllUpgradesInternal();
         BenMingGuRankProtection.UpgradeInternallyToRank(
             benMingGu,
             minimumRank);

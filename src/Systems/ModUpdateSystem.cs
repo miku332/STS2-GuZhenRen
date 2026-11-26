@@ -9,7 +9,7 @@ internal static class ModUpdateSystem
     private const ulong WorkshopItemId = 3781723792;
 
     private static readonly Uri ManifestUri = new(
-        "https://update.miku233.net/0.113.0.json");
+        "https://update.miku233.net/0.114.0.json");
 
     private static readonly Uri WorkshopPageUri = new(
         "https://steamcommunity.com/sharedfiles/filedetails/?id=3781723792");
@@ -30,7 +30,7 @@ internal static class ModUpdateSystem
             var registration = RitsuLibFramework.RegisterModUpdateCheck(new ModUpdateCheckOptions
             {
                 ModId = Entry.ModId,
-                DisplayName = "Gu Zhen Ren / 蛊真人 (0.113.0)",
+                DisplayName = "Gu Zhen Ren / 蛊真人 (0.114.0)",
                 CurrentVersion = Entry.Version,
                 ManifestUri = ManifestUri,
                 ReleasePageUri = releasePageUri,

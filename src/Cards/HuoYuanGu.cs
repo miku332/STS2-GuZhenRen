@@ -66,7 +66,7 @@ public sealed class HuoYuanGu : GuZhenRenCardTemplate
             var huoShi = CombatState.CreateCard<HuoShi>(Owner);
             if (IsUpgraded)
             {
-                huoShi.UpgradeInternal();
+                huoShi.UpgradeInternal(silent: false);
                 huoShi.FinalizeUpgradeInternal();
             }
 

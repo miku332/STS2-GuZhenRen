@@ -25,7 +25,7 @@
 
   <ItemGroup>
     <Compile Remove="tools/**" />
-    <PackageReference Include="STS2.RitsuLib" Version="0.6.11" />
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.16" />
 
     <Reference Include="sts2">
       <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>

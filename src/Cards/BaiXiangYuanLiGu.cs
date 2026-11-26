@@ -65,7 +65,7 @@ public sealed class BaiXiangYuanLiGu : GuZhenRenCardTemplate
         var shadow = CombatState.CreateCard<BaiXiangXuYing>(Owner);
         if (IsUpgraded)
         {
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
         }
 

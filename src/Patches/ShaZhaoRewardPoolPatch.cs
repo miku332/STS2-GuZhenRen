@@ -178,7 +178,7 @@ public sealed class XianGuCardRewardResultPatch : IPatchMethod
             }
 
             var replacement = player.RunState.CreateCard(canonicalCard, player);
-            replacement.UpgradeInternal();
+            replacement.UpgradeInternal(silent: false);
             replacement.FinalizeUpgradeInternal();
             return replacement;
         }
@@ -196,7 +196,7 @@ public sealed class XianGuCardRewardResultPatch : IPatchMethod
         }
 
         var preview = player.RunState.CreateCard(canonicalCard, player);
-        preview.UpgradeInternal();
+        preview.UpgradeInternal(silent: false);
         preview.FinalizeUpgradeInternal();
         return !ShaZhaoRewardPoolPatch.IsOwnedUniqueImmortalGu(player, preview);
     }

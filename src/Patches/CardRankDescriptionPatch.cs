@@ -151,7 +151,7 @@ public sealed class CardRankDescriptionPatch : IPatchMethod
         }
 
         var preview = (GuZhenRenCardTemplate)card.MutableClone();
-        preview.UpgradeInternal();
+        preview.UpgradeInternal(silent: false);
         preview.FinalizeUpgradeInternal();
         return preview.Rank;
     }

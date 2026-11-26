@@ -5,14 +5,14 @@
   "author": "miku332",
   "description": "Gu Zhen Ren character mod for Slay the Spire 2.",
   "version": "0.8.2",
-  "min_game_version": "0.113.0",
+  "min_game_version": "0.114.0",
   "has_pck": true,
   "has_dll": true,
   "affects_gameplay": true,
   "dependencies": [
     {
       "id": "STS2-RitsuLib",
-      "min_version": "0.6.11"
+      "min_version": "0.6.16"
     }
   ]
 }

@@ -43,7 +43,7 @@ public sealed class DuoChongJianYingGu : GuZhenRenCardTemplate
             var swordShadow = CombatState.CreateCard<JianYing>(Owner);
             if (IsUpgraded)
             {
-                swordShadow.UpgradeInternal();
+                swordShadow.UpgradeInternal(silent: false);
                 swordShadow.FinalizeUpgradeInternal();
             }
 

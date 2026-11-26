@@ -59,7 +59,7 @@ public sealed class ShiGuiFuLiGu : GuZhenRenCardTemplate
         var shadow = CombatState.CreateCard<GuiLiXuYing>(Owner);
         if (IsUpgraded)
         {
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
         }
 

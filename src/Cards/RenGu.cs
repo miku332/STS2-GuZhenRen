@@ -141,7 +141,7 @@ public sealed class RenGu : AbstractBenMingGuCard
             var card = CombatState!.CreateCard(canonical, Owner);
             if (upgradeGeneratedCard && card.IsUpgradable)
             {
-                card.UpgradeInternal();
+                card.UpgradeInternal(silent: false);
                 card.FinalizeUpgradeInternal();
             }
 

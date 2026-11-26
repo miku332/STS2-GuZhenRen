@@ -69,7 +69,7 @@ public sealed class FeiXiongZhiLiGu : GuZhenRenCardTemplate
         var shadow = CombatState.CreateCard<FeiXiongXuYing>(Owner);
         if (IsUpgraded)
         {
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
         }
 

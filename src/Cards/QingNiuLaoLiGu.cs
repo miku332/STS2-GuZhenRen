@@ -56,7 +56,7 @@ public sealed class QingNiuLaoLiGu : GuZhenRenCardTemplate
         var shadow = CombatState.CreateCard<NiuLiXuYing>(Owner);
         if (IsUpgraded)
         {
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
         }
 

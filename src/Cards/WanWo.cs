@@ -52,7 +52,7 @@ public sealed class WanWo : AbstractShaZhaoCard
         for (var i = 0; i < count; i++)
         {
             var shadow = CombatState.CreateCard<WoLiXuYing>(Owner);
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
 
             AbstractXuYingCard.MarkGeneratedBy(shadow, cardPlay);

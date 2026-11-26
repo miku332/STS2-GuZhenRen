@@ -69,7 +69,7 @@ public sealed class HeiMangChanLiGu : GuZhenRenCardTemplate
         var shadow = CombatState.CreateCard<HeiMangXuYing>(Owner);
         if (IsUpgraded)
         {
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
         }
 

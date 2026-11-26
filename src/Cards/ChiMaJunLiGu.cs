@@ -54,7 +54,7 @@ public sealed class ChiMaJunLiGu : GuZhenRenCardTemplate
         var shadow = CombatState.CreateCard<MaLiXuYing>(Owner);
         if (IsUpgraded)
         {
-            shadow.UpgradeInternal();
+            shadow.UpgradeInternal(silent: false);
             shadow.FinalizeUpgradeInternal();
         }
 
