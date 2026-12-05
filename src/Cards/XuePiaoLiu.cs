@@ -12,7 +12,7 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class XuePiaoLiu : AbstractShaZhaoCard
+public class XuePiaoLiu : AbstractShaZhaoCard
 {
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: "res://GuZhenRen/images/cards/XuePiaoLiu.png");
@@ -24,8 +24,10 @@ public sealed class XuePiaoLiu : AbstractShaZhaoCard
         new PowerVar<XuePiaoLiuPower>(1)
     ];
 
-    public XuePiaoLiu()
-        : base(1, CardType.Power, CardRarity.Token, TargetType.Self, false)
+    public XuePiaoLiu() : this(1) { }
+
+    protected XuePiaoLiu(int energyCost)
+        : base(energyCost, CardType.Power, CardRarity.Token, TargetType.Self, false)
     {
     }
 

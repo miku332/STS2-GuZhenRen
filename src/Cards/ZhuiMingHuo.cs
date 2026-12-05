@@ -12,7 +12,7 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class ZhuiMingHuo : AbstractShaZhaoCard
+public class ZhuiMingHuo : AbstractShaZhaoCard
 {
     public override int Rank => 0;
 
@@ -28,8 +28,10 @@ public sealed class ZhuiMingHuo : AbstractShaZhaoCard
         new PowerVar<ZhuiMingHuoPower>(1).WithPowerTooltip()
     ];
 
-    public ZhuiMingHuo()
-        : base(2, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy, false)
+    public ZhuiMingHuo() : this(2) { }
+
+    protected ZhuiMingHuo(int energyCost)
+        : base(energyCost, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy, false)
     {
     }
 

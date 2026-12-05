@@ -22,17 +22,19 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class RanNianFeiShi : AbstractShaZhaoCard
+public class RanNianFeiShi : AbstractShaZhaoCard
 {
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: "res://GuZhenRen/images/cards/RanNianFeiShi.png");
 
     public override IEnumerable<CardTag> Tags => [GuZhenRenTags.ZhiDao];
 
+    protected virtual int Burn => 4;
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(4, ValueProp.Move),
-        new PowerVar<FenShaoPower>(4).WithPowerTooltip()
+        new PowerVar<FenShaoPower>(Burn).WithPowerTooltip()
     ];
 
     public RanNianFeiShi()

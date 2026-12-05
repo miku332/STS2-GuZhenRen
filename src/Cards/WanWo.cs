@@ -11,8 +11,10 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class WanWo : AbstractShaZhaoCard
+public class WanWo : AbstractShaZhaoCard
 {
+    protected virtual int BonusShadows => 0;
+
     protected override bool HasEnergyCostX => true;
 
     public override int Rank => 0;
@@ -42,7 +44,7 @@ public sealed class WanWo : AbstractShaZhaoCard
     {
         ArgumentNullException.ThrowIfNull(CombatState);
 
-        var count = ResolveEnergyXValue();
+        var count = ResolveEnergyXValue() + BonusShadows;
         if (count <= 0)
         {
             return;

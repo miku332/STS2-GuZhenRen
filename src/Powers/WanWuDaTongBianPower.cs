@@ -9,7 +9,9 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace GuZhenRen.Powers;
 
 [RegisterPower]
-public sealed class WanWuDaTongBianPower : ModPowerTemplate
+public sealed class WanWuDaTongBianPower : WanWuDaTongBianPowerBase;
+
+public abstract class WanWuDaTongBianPowerBase : ModPowerTemplate
 {
     private sealed class ConversionState
     {
@@ -239,10 +241,13 @@ public sealed class WanWuDaTongBianPower : ModPowerTemplate
         }
     }
 
-    private static bool IsProtectedPower(PowerModel power) =>
-        power is WanWuDaTongBianPower
+    protected virtual bool PreservesPower(PowerModel power) => false;
+
+    private bool IsProtectedPower(PowerModel power) =>
+        power is WanWuDaTongBianPowerBase
         or BianHuaDaoDaoHenPower
         or AbstractDaoHenPower
         or ShanYaoHistoryPower
-        || power.GetType().Name is "PlayerTribulationPower" or "YongShengPower";
+        || power.GetType().Name is "PlayerTribulationPower" or "YongShengPower"
+        || PreservesPower(power);
 }

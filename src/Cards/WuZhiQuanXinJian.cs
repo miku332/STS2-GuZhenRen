@@ -13,7 +13,7 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class WuZhiQuanXinJian : AbstractShaZhaoCard
+public class WuZhiQuanXinJian : AbstractShaZhaoCard
 {
     private const int InitialUses = 5;
 
@@ -37,9 +37,11 @@ public sealed class WuZhiQuanXinJian : AbstractShaZhaoCard
         }
     }
 
+    protected virtual int BaseStrikeDamage => 9;
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(9, ValueProp.Move),
+        new DamageVar(BaseStrikeDamage, ValueProp.Move),
         new DynamicVar("Multiplier", 3),
         new DynamicVar("RemainingUses", RemainingUses)
     ];

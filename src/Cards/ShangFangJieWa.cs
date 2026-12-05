@@ -17,7 +17,7 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class ShangFangJieWa : AbstractShaZhaoCard
+public class ShangFangJieWa : AbstractShaZhaoCard
 {
     private const int BaseDamage = 10;
 
@@ -30,6 +30,8 @@ public sealed class ShangFangJieWa : AbstractShaZhaoCard
 
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         [GuZhenRenKeywords.FangYuLeiZhuangTai];
+
+    protected virtual int StrengthMultiplier => 3;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -49,7 +51,7 @@ public sealed class ShangFangJieWa : AbstractShaZhaoCard
                 return BaseDamage + strength * (multiplier - 1);
             },
             ValueProp.Move),
-        new DynamicVar("StrengthMultiplier", 3)
+        new DynamicVar("StrengthMultiplier", StrengthMultiplier)
     ];
 
     public ShangFangJieWa()

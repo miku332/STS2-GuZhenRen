@@ -13,6 +13,7 @@ using GuZhenRen.Patches;
 using GuZhenRen.Powers;
 using GuZhenRen.Relics;
 using GuZhenRen.Systems;
+using GuZhenRen.LangYa;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Rooms;
@@ -36,6 +37,8 @@ public static class Entry
 
         RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
         ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
+        InheritanceProgress.Initialize();
+        RefiningSeaReward.Register();
         GuZhenRenSettingsPage.Register();
         NetGuZhenRenActions.Register();
         new Harmony(ModId + ".act4").PatchAll(assembly);

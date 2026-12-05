@@ -23,6 +23,10 @@
     <GodotProjectPath>$(MSBuildProjectDirectory)</GodotProjectPath>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(LangYaForceEncounter)' == 'true'">
+    <DefineConstants>$(DefineConstants);LANG_YA_FORCE_ENCOUNTER</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="STS2.RitsuLib.Compat.0.107.1" Version="0.5.12" />
 

@@ -13,16 +13,18 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class AnQiSha : AbstractShaZhaoCard
+public class AnQiSha : AbstractShaZhaoCard
 {
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: "res://GuZhenRen/images/cards/AnQiSha.png");
 
     public override IEnumerable<CardTag> Tags => [GuZhenRenTags.JianDao];
 
+    protected virtual int BaseStrikeDamage => 10;
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(10, ValueProp.Move)
+        new DamageVar(BaseStrikeDamage, ValueProp.Move)
     ];
 
     public AnQiSha()

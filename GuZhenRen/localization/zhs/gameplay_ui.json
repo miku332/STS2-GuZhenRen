@@ -1,0 +1,11 @@
+{
+  "GU_ZHEN_REN_RECIPE_ROW.show": "蛊方 {Count} ▸",
+  "GU_ZHEN_REN_RECIPE_ROW.hide": "蛊方 {Count} ▾",
+  "GU_ZHEN_REN_RECIPE_ROW.description": "展开或折叠蛊方遗物。需要右键借招时可以重新展开。",
+  "LANG_YA_REFINING_SEA.name": "炼海洗炼",
+  "LANG_YA_REFINING_SEA.description": "升级牌组中的一张非本命蛊，或领取 45 金。",
+  "LANG_YA_REFINING_SEA.gold": "领取 45 金",
+  "LANG_YA_REFINING_SEA.upgrade": "洗炼一蛊",
+  "LANG_YA_REFINING_SEA.pick": "选择一张非本命蛊进行普通升级。",
+  "LANG_YA_REFINING_SEA.back": "返回"
+}

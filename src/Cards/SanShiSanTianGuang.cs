@@ -18,7 +18,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class SanShiSanTianGuang : AbstractShaZhaoCard
+public class SanShiSanTianGuang : AbstractShaZhaoCard
 {
     private int _pendingShanYaoGain;
 
@@ -29,10 +29,12 @@ public sealed class SanShiSanTianGuang : AbstractShaZhaoCard
 
     public override IEnumerable<CardTag> Tags => [GuZhenRenTags.GuangDao];
 
+    protected virtual int BaseStrikeDamage => 4;
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new PowerVar<ShanYaoPower>(0).WithPowerTooltip(),
-        new DamageVar(4, ValueProp.Move),
+        new DamageVar(BaseStrikeDamage, ValueProp.Move),
         new CalculationBaseVar(0),
         new CalculationExtraVar(1),
         new CombatShanYaoPreviewVar(),

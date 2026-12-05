@@ -2,6 +2,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using Godot;
 using GuZhenRen.Relics;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Relics;
 using MegaCrit.Sts2.Core.Runs;
@@ -12,6 +14,8 @@ namespace GuZhenRen.Patches;
 public sealed class KillerMoveRelicRowPatch : IPatchMethod
 {
     private const string RecipeRowName = "GuZhenRenKillerMoveRelicRow";
+    private const string RecipeToggleName = "GuZhenRenRecipeToggle";
+    private static bool _collapsed;
 
     private static readonly ConditionalWeakTable<NRelicInventory, object>
         ResizeSubscriptions = new();
@@ -19,7 +23,7 @@ public sealed class KillerMoveRelicRowPatch : IPatchMethod
     private static readonly MethodInfo? UpdateNavigationMethod =
         typeof(NRelicInventory).GetMethod(
             "UpdateNavigation",
-            BindingFlags.Instance | BindingFlags.NonPublic);
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
     public static string PatchId => "killer-move-relic-row";
 
@@ -57,7 +61,8 @@ public sealed class KillerMoveRelicRowPatch : IPatchMethod
     private static void RestoreVanillaLayout(NRelicInventory inventory)
     {
         var row = FindRecipeRow(inventory);
-        if (row is null)
+        var toggle = FindToggle(inventory);
+        if (row is null && toggle is null)
         {
             return;
         }
@@ -70,8 +75,16 @@ public sealed class KillerMoveRelicRowPatch : IPatchMethod
             }
         }
 
-        inventory.RemoveChild(row);
-        row.QueueFree();
+        if (row is not null)
+        {
+            inventory.RemoveChild(row);
+            row.QueueFree();
+        }
+        if (toggle is not null)
+        {
+            inventory.RemoveChild(toggle);
+            toggle.QueueFree();
+        }
 
         for (var i = 0; i < inventory.RelicNodes.Count; i++)
         {
@@ -108,6 +121,14 @@ public sealed class KillerMoveRelicRowPatch : IPatchMethod
             inventory.GetThemeConstant("v_separation"));
 
         inventory.AddChild(row);
+        var toggle = new Button
+        {
+            Name = RecipeToggleName,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            FocusMode = Control.FocusModeEnum.All,
+            MouseDefaultCursorShape = Control.CursorShape.PointingHand
+        };
+        inventory.AddChild(toggle);
         foreach (var holder in recipeHolders)
         {
             holder.Reparent(row, keepGlobalTransform: false);
@@ -118,12 +139,20 @@ public sealed class KillerMoveRelicRowPatch : IPatchMethod
             inventory.MoveChild(normalHolders[i], i);
         }
 
-        inventory.MoveChild(row, normalHolders.Count);
+        inventory.MoveChild(toggle, normalHolders.Count);
+        inventory.MoveChild(row, normalHolders.Count + 1);
         for (var i = 0; i < recipeHolders.Count; i++)
         {
             row.MoveChild(recipeHolders[i], i);
         }
 
+        RefreshToggle(inventory, row, toggle, recipeHolders.Count);
+        toggle.Pressed += () =>
+        {
+            _collapsed = !_collapsed;
+            RefreshToggle(inventory, row, toggle, recipeHolders.Count);
+            toggle.GrabFocus();
+        };
         EnsureResizeSubscription(inventory);
         UpdateRecipeRowWidth(inventory);
         Callable.From(() => UpdateRecipeRowWidth(inventory)).CallDeferred();
@@ -164,4 +193,47 @@ public sealed class KillerMoveRelicRowPatch : IPatchMethod
 
     private static HFlowContainer? FindRecipeRow(NRelicInventory inventory) =>
         inventory.GetNodeOrNull<HFlowContainer>(RecipeRowName);
+
+    private static Button? FindToggle(NRelicInventory inventory) =>
+        inventory.GetNodeOrNull<Button>(RecipeToggleName);
+
+    private static void RefreshToggle(NRelicInventory inventory, HFlowContainer row, Button button, int count)
+    {
+        row.Visible = !_collapsed;
+        var label = new LocString("gameplay_ui", _collapsed
+            ? "GU_ZHEN_REN_RECIPE_ROW.show" : "GU_ZHEN_REN_RECIPE_ROW.hide");
+        label.Add("Count", count);
+        button.Text = label.GetFormattedText();
+        button.TooltipText = new LocString("gameplay_ui", "GU_ZHEN_REN_RECIPE_ROW.description").GetFormattedText();
+        UpdateNavigationMethod?.Invoke(inventory, null);
+    }
+
+    [HarmonyPatch(typeof(NRelicInventory), "UpdateNavigation")]
+    private static class VisibleRelicNavigation
+    {
+        private static void Postfix(NRelicInventory __instance)
+        {
+            if (FindToggle(__instance) is not { } toggle || !toggle.IsVisibleInTree())
+                return;
+
+            var visible = __instance.RelicNodes.Where(holder => holder.IsVisibleInTree()).ToArray();
+            var controls = new List<Control>();
+            controls.AddRange(visible.Where(holder => holder.Relic.Model is not AbstractRecipeRelic));
+            controls.Add(toggle);
+            controls.AddRange(visible.Where(holder => holder.Relic.Model is AbstractRecipeRelic));
+
+            for (var i = 0; i < controls.Count; i++)
+            {
+                var control = controls[i];
+                control.FocusNeighborLeft = controls[(i + controls.Count - 1) % controls.Count].GetPath();
+                control.FocusNeighborRight = controls[(i + 1) % controls.Count].GetPath();
+            }
+
+            if (visible.FirstOrDefault() is { } neighbor)
+            {
+                toggle.FocusNeighborTop = neighbor.FocusNeighborTop;
+                toggle.FocusNeighborBottom = neighbor.FocusNeighborBottom;
+            }
+        }
+    }
 }

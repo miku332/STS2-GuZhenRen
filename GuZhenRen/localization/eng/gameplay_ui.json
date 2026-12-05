@@ -1,0 +1,11 @@
+{
+  "GU_ZHEN_REN_RECIPE_ROW.show": "Recipes {Count} ▸",
+  "GU_ZHEN_REN_RECIPE_ROW.hide": "Recipes {Count} ▾",
+  "GU_ZHEN_REN_RECIPE_ROW.description": "Expand or collapse recipe relics. Expand the row to use their right-click actions.",
+  "LANG_YA_REFINING_SEA.name": "Refining Sea",
+  "LANG_YA_REFINING_SEA.description": "Upgrade a non-vital card in your deck or take 45 Gold.",
+  "LANG_YA_REFINING_SEA.gold": "Take 45 Gold",
+  "LANG_YA_REFINING_SEA.upgrade": "Refine a card",
+  "LANG_YA_REFINING_SEA.pick": "Choose a non-vital card to upgrade.",
+  "LANG_YA_REFINING_SEA.back": "Back"
+}

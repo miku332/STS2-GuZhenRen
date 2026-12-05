@@ -12,7 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class NiePanHuo : AbstractShaZhaoCard
+public class NiePanHuo : AbstractShaZhaoCard
 {
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: "res://GuZhenRen/images/cards/NiePanHuo.png");
@@ -24,9 +24,11 @@ public sealed class NiePanHuo : AbstractShaZhaoCard
         CardKeyword.Exhaust
     ];
 
+    protected virtual int HealPercent => 25;
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DynamicVar("HealPercent", 25)
+        new DynamicVar("HealPercent", HealPercent)
     ];
 
     public NiePanHuo()
