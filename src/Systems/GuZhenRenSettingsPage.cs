@@ -1,3 +1,4 @@
+using GuZhenRen.LangYa;
 using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib;
 using STS2RitsuLib.Data;
@@ -42,23 +43,19 @@ public static class GuZhenRenSettingsPage
             defaultFactory: static () => new GuZhenRenSettings(),
             autoCreateIfMissing: true);
 
-        RitsuLibFramework.RegisterModSettings(Entry.ModId, page => page
-            .WithTitle(ModSettingsText.Dynamic(
-                GetPageTitle,
-                ReplaceGuWithQuBinding))
-            .WithModDisplayName(ModSettingsText.Dynamic(
-                GetPageTitle,
-                ReplaceGuWithQuBinding))
-            .WithVisibleOnHostSurfaces(
-                ModSettingsHostSurface.MainMenu
-                | ModSettingsHostSurface.RunPause)
-            .AddSection("text", section => section
-                .WithTitle(ModSettingsText.Dynamic(GetSectionTitle))
-                .AddToggle(
-                    "replace_gu_with_qu",
-                    ModSettingsText.Dynamic(GetToggleLabel),
-                    ReplaceGuWithQuBinding,
-                    ModSettingsText.Dynamic(GetToggleDescription))));
+        var revisions = LangYaRevisionSettings.Register(Entry.ModId, LangYaRefinement.RefreshAfterSettingsChange);
+        RitsuLibFramework.RegisterModSettings(Entry.ModId, page =>
+        {
+            page
+                .WithTitle(ModSettingsText.Dynamic(GetPageTitle, ReplaceGuWithQuBinding))
+                .WithModDisplayName(ModSettingsText.Dynamic(GetPageTitle, ReplaceGuWithQuBinding))
+                .WithVisibleOnHostSurfaces(ModSettingsHostSurface.MainMenu | ModSettingsHostSurface.RunPause)
+                .AddSection("text", section => section
+                    .WithTitle(ModSettingsText.Dynamic(GetSectionTitle))
+                    .AddToggle("replace_gu_with_qu", ModSettingsText.Dynamic(GetToggleLabel),
+                        ReplaceGuWithQuBinding, ModSettingsText.Dynamic(GetToggleDescription)));
+            LangYaRevisionSettings.AddSection(page, revisions);
+        });
     }
 
     private static bool ReadReplaceGuWithQu()

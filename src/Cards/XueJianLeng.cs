@@ -13,7 +13,7 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class XueJianLeng : AbstractShaZhaoCard
+public class XueJianLeng : AbstractShaZhaoCard
 {
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: "res://GuZhenRen/images/cards/XueJianLeng.png");
@@ -25,9 +25,11 @@ public sealed class XueJianLeng : AbstractShaZhaoCard
         CardKeyword.Exhaust
     ];
 
+    protected virtual int ColdBloodTurns => 5;
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new PowerVar<LengXuePower>(5).WithPowerTooltip()
+        new PowerVar<LengXuePower>(ColdBloodTurns).WithPowerTooltip()
     ];
 
     public XueJianLeng()

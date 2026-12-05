@@ -44,9 +44,7 @@ public sealed class ShaZhaoRecipeSelectionBackPatch : IPatchMethod
     public static void Postfix(NSimpleCardSelectScreen __instance)
     {
         if (PrefsField?.GetValue(__instance) is not CardSelectorPrefs prefs
-            || prefs.Prompt.LocTable != "card_selection"
-            || prefs.Prompt.LocEntryKey
-                != "GU_ZHEN_REN_ASSEMBLE_CHOOSE_RECIPE"
+            || !SupportsRestSiteSelection(prefs)
             || __instance.HasNode(BackButtonName))
         {
             return;
@@ -80,6 +78,14 @@ public sealed class ShaZhaoRecipeSelectionBackPatch : IPatchMethod
             }));
         backButton.Enable();
     }
+
+    internal static bool SupportsRestSiteSelection(CardSelectorPrefs prefs) => prefs.MaxSelect == 1
+        && (prefs.Prompt.LocTable == "card_selection" && prefs.Prompt.LocEntryKey == "GU_ZHEN_REN_ASSEMBLE_CHOOSE_RECIPE"
+            || prefs.Cancelable && prefs.Prompt.LocTable == "rest_site_ui" && prefs.Prompt.LocEntryKey is
+                "LANG_YA_GU_EXCHANGE.choose_outgoing" or "LANG_YA_GU_EXCHANGE.choose_incoming"
+                or "GU_ZHEN_REN_RECIPE_PREVIEW.choose" or "GU_ZHEN_REN_RECIPE_PREVIEW.compare_hint"
+                or "LANG_YA_INHERITANCE.choose" or "LANG_YA_INHERITANCE.choose_original"
+                or "LANG_YA_REFINE.confirm" or "LANG_YA_REFORGE.pick" or "LANG_YA_REFORGE.attached");
 }
 
 public sealed class ShaZhaoRecipeSelectionReplacePatch : IPatchMethod
@@ -119,10 +125,7 @@ public sealed class ShaZhaoRecipeSelectionReplacePatch : IPatchMethod
         CardModel card)
     {
         if (PrefsField?.GetValue(__instance) is not CardSelectorPrefs prefs
-            || prefs.Prompt.LocTable != "card_selection"
-            || prefs.Prompt.LocEntryKey
-                != "GU_ZHEN_REN_ASSEMBLE_CHOOSE_RECIPE"
-            || prefs.MaxSelect != 1
+            || !ShaZhaoRecipeSelectionBackPatch.SupportsRestSiteSelection(prefs)
             || SelectedCardsField?.GetValue(__instance)
                 is not HashSet<CardModel> selectedCards
             || selectedCards.Count == 0

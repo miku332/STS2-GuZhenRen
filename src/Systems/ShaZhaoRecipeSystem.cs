@@ -1,5 +1,6 @@
 using GuZhenRen.Cards;
 using GuZhenRen.Relics;
+using GuZhenRen.LangYa;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
@@ -38,9 +39,19 @@ internal static class ShaZhaoRecipeSystem
             return false;
         }
 
-        var selectedIngredients = new List<CardModel>();
-        foreach (var ingredient in recipe.Ingredients)
+        if (LangYaRevisionSettings.Enabled && InheritanceProgress.IsStoryWindow(player)
+            && InheritanceProgress.Get(player) is { RevisionSpent: false } progress
+            && RouteCards.ForSelection(progress) is { } route
+            && route.Recipe.Id == recipe.Id)
         {
+            return await LangYaRefinement.Craft(player, route, recipe);
+        }
+
+        var selectedIngredients = new List<CardModel>();
+        for (var slot = 0; slot < recipe.Ingredients.Count; slot++)
+        {
+            var ingredient = recipe.Ingredients[slot];
+            var nextSlot = slot + 1;
             var selection = await CardSelectCmd.FromDeckGeneric(
                 player,
                 new CardSelectorPrefs(ingredient.Prompt, 1)
@@ -49,7 +60,9 @@ internal static class ShaZhaoRecipeSystem
                     RequireManualConfirmation = true
                 },
                 card => !selectedIngredients.Contains(card)
-                    && MatchesIngredient(ingredient, card));
+                    && MatchesIngredient(ingredient, card)
+                    && CanFillRemainingSlots(recipe.Ingredients, nextSlot,
+                        player.Deck.Cards.Where(other => other != card && !selectedIngredients.Contains(other)).ToArray()));
             var selected = selection.FirstOrDefault();
             if (selected is null)
             {
@@ -127,44 +140,16 @@ internal static class ShaZhaoRecipeSystem
     }
 
     private static bool CanCraft(Player player, AbstractRecipeRelic recipe) =>
-        CanMatchIngredients(
-            recipe.Ingredients,
-            player.Deck.Cards.ToList(),
-            0);
+        MatchMaterials(recipe, player.Deck.Cards).All(index => index >= 0);
 
-    private static bool CanMatchIngredients(
-        IReadOnlyList<RecipeIngredient> ingredients,
-        List<CardModel> remainingCards,
-        int ingredientIndex)
-    {
-        if (ingredientIndex >= ingredients.Count)
-        {
-            return true;
-        }
+    internal static int[] MatchMaterials(AbstractRecipeRelic recipe, IReadOnlyList<CardModel> deck) =>
+        RecipeMaterialMatcher.Assign(recipe.Ingredients.Count, deck.Count,
+            (slot, card) => MatchesIngredient(recipe.Ingredients[slot], deck[card]));
 
-        var ingredient = ingredients[ingredientIndex];
-        for (var cardIndex = 0; cardIndex < remainingCards.Count; cardIndex++)
-        {
-            var card = remainingCards[cardIndex];
-            if (!MatchesIngredient(ingredient, card))
-            {
-                continue;
-            }
-
-            remainingCards.RemoveAt(cardIndex);
-            if (CanMatchIngredients(
-                    ingredients,
-                    remainingCards,
-                    ingredientIndex + 1))
-            {
-                return true;
-            }
-
-            remainingCards.Insert(cardIndex, card);
-        }
-
-        return false;
-    }
+    internal static bool CanFillRemainingSlots(IReadOnlyList<RecipeIngredient> ingredients,
+        int nextSlot, IReadOnlyList<CardModel> deck) =>
+        RecipeMaterialMatcher.Assign(ingredients.Count - nextSlot, deck.Count,
+            (slot, card) => MatchesIngredient(ingredients[nextSlot + slot], deck[card])).All(index => index >= 0);
 
     private static bool CanCraftWithSelection(
         AbstractRecipeRelic recipe,
@@ -175,7 +160,7 @@ internal static class ShaZhaoRecipeSystem
                 MatchesIngredient(ingredient, selectedIngredients[index]))
             .All(static matches => matches);
 
-    private static bool MatchesIngredient(
+    internal static bool MatchesIngredient(
         RecipeIngredient ingredient,
         CardModel card) =>
         ingredient.Matches(card)

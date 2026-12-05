@@ -53,10 +53,11 @@ public abstract class AbstractRecipeRelic
         Player player,
         ICollection<RestSiteOption> options)
     {
+        var addedPreview = RecipePreviewRestSiteOption.AddTo(player, options);
         if (!ShaZhaoRecipeSystem.GetAvailableRecipes(player).Any()
             || options.OfType<AssembleShaZhaoRestSiteOption>().Any())
         {
-            return false;
+            return addedPreview;
         }
 
         options.Add(new AssembleShaZhaoRestSiteOption(player));

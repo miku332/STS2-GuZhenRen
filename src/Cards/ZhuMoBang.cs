@@ -14,13 +14,13 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class ZhuMoBang : AbstractGuWuCard
+public class ZhuMoBang : AbstractGuWuCard
 {
     private static readonly HashSet<ulong> HuiFuUsedByPlayer = [];
     private bool _huiFuUsed;
 
     [SavedProperty]
-    private bool HuiFuUsed
+    protected bool HuiFuUsed
     {
         get => _huiFuUsed;
         set
@@ -36,8 +36,10 @@ public sealed class ZhuMoBang : AbstractGuWuCard
     public override IEnumerable<CardTag> Tags =>
         [GuZhenRenTags.XueDao, GuZhenRenTags.XianGuWu];
 
-    public ZhuMoBang()
-        : base(1, CardType.Skill, TargetType.None)
+    public ZhuMoBang() : this(1) { }
+
+    protected ZhuMoBang(int energyCost)
+        : base(energyCost, CardType.Skill, TargetType.None)
     {
     }
 

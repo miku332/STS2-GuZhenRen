@@ -257,5 +257,15 @@
   "GU_ZHEN_REN_POWER_YOU_LONG_POWER.title": "Wandering Dragon",
   "GU_ZHEN_REN_POWER_YOU_LONG_POWER.description": "Whenever you play a card, heal {Amount} HP.",
   "GU_ZHEN_REN_POWER_GANG_QI_POWER.title": "Astral Qi",
-  "GU_ZHEN_REN_POWER_GANG_QI_POWER.description": "Lose at most {Amount} HP this turn."
+  "GU_ZHEN_REN_POWER_GANG_QI_POWER.description": "Lose at most {Amount} HP this turn.",
+  "GU_ZHEN_REN_POWER_LANG_YA_STARLIGHT_POWER.title": "Lang Ya Starlight",
+  "GU_ZHEN_REN_POWER_LANG_YA_STARLIGHT_POWER.description": "Gain 1 Thought for each of the first two cards you manually play during each of your next two turns.",
+  "GU_ZHEN_REN_POWER_LANG_YA_FLAME_MANTLE_POWER.title": "Lang Ya Flame Mantle",
+  "GU_ZHEN_REN_POWER_LANG_YA_FLAME_MANTLE_POWER.description": "The first time you are hit by an attack this turn, apply {Amount} Burn to the attacker.",
+  "GU_ZHEN_REN_POWER_LANG_YA_FOCUSED_LIGHT_POWER.title": "Lang Ya Focused Light",
+  "GU_ZHEN_REN_POWER_LANG_YA_FOCUSED_LIGHT_POWER.description": "The first time a Light Path Attack deals unblocked damage to this enemy this turn, repeat that damage {Amount} more times.",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_STRENGTH_POWER.title": "Myriad Assimilation · Strength",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_STRENGTH_POWER.description": "Keep Strength. Other eligible powers become Dao Marks.",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_DEXTERITY_POWER.title": "Myriad Assimilation · Dexterity",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_DEXTERITY_POWER.description": "Keep Dexterity. Other eligible powers become Dao Marks."
 }

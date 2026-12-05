@@ -15,9 +15,9 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class LuanFangHunXiangWu : AbstractShaZhaoCard, IProbabilityCard
+public class LuanFangHunXiangWu : AbstractShaZhaoCard, IProbabilityCard
 {
-    private const decimal InitialChance = 50m;
+    protected virtual decimal BaseChance => 50m;
 
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: "res://GuZhenRen/images/cards/LuanFangHunXiangWu.png");
@@ -33,7 +33,7 @@ public sealed class LuanFangHunXiangWu : AbstractShaZhaoCard, IProbabilityCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new ProbabilityVar("Chance", InitialChance)
+        new ProbabilityVar("Chance", BaseChance)
     ];
 
     public LuanFangHunXiangWu()

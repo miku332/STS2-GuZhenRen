@@ -13,17 +13,19 @@ using GuZhenRen.Tags;
 namespace GuZhenRen.Cards;
 
 [RegisterCard(typeof(GuZhenRenCardPool))]
-public sealed class AngryBird : AbstractShaZhaoCard
+public class AngryBird : AbstractShaZhaoCard
 {
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: "res://GuZhenRen/images/cards/AngryBird.png");
 
     public override IEnumerable<CardTag> Tags => [GuZhenRenTags.YanDao];
 
+    protected virtual int Burn => 19;
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(19, ValueProp.Move),
-        new PowerVar<FenShaoPower>(19).WithPowerTooltip()
+        new PowerVar<FenShaoPower>(Burn).WithPowerTooltip()
     ];
 
     public AngryBird()

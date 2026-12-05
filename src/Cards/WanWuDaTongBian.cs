@@ -36,7 +36,7 @@ public sealed class WanWuDaTongBian : AbstractShaZhaoCard
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        if (Owner.Creature.GetPower<WanWuDaTongBianPower>() is not null)
+        if (Owner.Creature.Powers.OfType<WanWuDaTongBianPowerBase>().Any())
         {
             return;
         }

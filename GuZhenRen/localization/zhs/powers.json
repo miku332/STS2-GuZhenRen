@@ -1,4 +1,4 @@
-﻿{
+{
     "GU_ZHEN_REN_POWER_XIAN_ATTACK_POWER.title": "限（内部效果）",
     "GU_ZHEN_REN_POWER_XIAN_ATTACK_POWER.description": "限的临时伤害结算效果。",
     "GU_ZHEN_REN_POWER_SHAN_YAO_HISTORY_POWER.title": "闪耀记录（内部效果）",
@@ -257,5 +257,15 @@
     "GU_ZHEN_REN_POWER_YOU_LONG_POWER.title": "游龙",
     "GU_ZHEN_REN_POWER_YOU_LONG_POWER.description": "你每打出1张牌，回复{Amount}点生命。",
     "GU_ZHEN_REN_POWER_GANG_QI_POWER.title": "罡气",
-    "GU_ZHEN_REN_POWER_GANG_QI_POWER.description": "本回合至多失去{Amount}点生命。"
+    "GU_ZHEN_REN_POWER_GANG_QI_POWER.description": "本回合至多失去{Amount}点生命。",
+  "GU_ZHEN_REN_POWER_LANG_YA_STARLIGHT_POWER.title": "琅琊飞萤",
+  "GU_ZHEN_REN_POWER_LANG_YA_STARLIGHT_POWER.description": "接下来的两个玩家回合，每回合前两次手动出牌各获得 1 层念。",
+  "GU_ZHEN_REN_POWER_LANG_YA_FLAME_MANTLE_POWER.title": "琅琊背火衣",
+  "GU_ZHEN_REN_POWER_LANG_YA_FLAME_MANTLE_POWER.description": "本回合第一次受到攻击伤害时，给攻击者施加 {Amount} 层焚烧。",
+  "GU_ZHEN_REN_POWER_LANG_YA_FOCUSED_LIGHT_POWER.title": "琅琊聚光",
+  "GU_ZHEN_REN_POWER_LANG_YA_FOCUSED_LIGHT_POWER.description": "本回合第一次受到光道攻击牌的未格挡伤害时，再受到 {Amount} 次等量伤害。",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_STRENGTH_POWER.title": "万物大同变 · 留力",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_STRENGTH_POWER.description": "保留力量。其他可转化状态转为道痕。",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_DEXTERITY_POWER.title": "万物大同变 · 留敏",
+  "GU_ZHEN_REN_POWER_LANG_YA_KEEP_DEXTERITY_POWER.description": "保留敏捷。其他可转化状态转为道痕。"
 }
