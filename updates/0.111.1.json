@@ -1,0 +1,14 @@
+{
+  "schema": "ritsulib.update.v1",
+  "latest_version": "0.8.3",
+  "localized": {
+    "zhs": {
+      "title": "蛊真人有新版本",
+      "message": "适配游戏 0.111.1 的 {latest_version} 已发布。"
+    },
+    "eng": {
+      "title": "Gu Zhen Ren update",
+      "message": "Version {latest_version} for game 0.111.1 is available."
+    }
+  }
+}

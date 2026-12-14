@@ -24,6 +24,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="tools/**" />
     <PackageReference Include="STS2.RitsuLib" Version="0.5.12" />
 
     <Reference Include="sts2">
