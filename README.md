@@ -1,8 +1,26 @@
-# STS2-GuZhenRen
+# 蛊真人 · 杀戮尖塔 2
+
+<img align="right" width="150" alt="古月方源" src="GuZhenRen/images/character_select/char_select_fang_yuan.png">
 
 `STS2-GuZhenRen` 是一个以《蛊真人》为主题的《杀戮尖塔2》同人角色模组。玩家将扮演古月方源，以蛊虫组成牌组，在爬塔过程中经营空窍、选择本命蛊、积累道痕、渡过灾劫，并逐步升炼至更高转数。
 
 本项目以《杀戮尖塔1》的 `Slay the Spire Mod - Reverend Insanity（蛊真人）` 为主要还原标准，并参考其他《杀戮尖塔2》移植项目，对原有卡牌、遗物、事件和角色机制进行适配。
+
+## 下载与安装
+
+按游戏显示的版本号选择安装包。两个版本共用同一个模组 ID，请只安装一份。
+
+| 游戏分支 | 游戏版本 | 模组下载 | RitsuLib 最低版本 |
+| --- | --- | --- | --- |
+| [正式版](https://github.com/miku332/STS2-GuZhenRen/tree/main) | 0.111.1 | [v0.8.3](https://github.com/miku332/STS2-GuZhenRen/releases/tag/v0.8.3) | 0.5.12 |
+| [测试版](https://github.com/miku332/STS2-GuZhenRen/tree/beta) | 0.115.0 | [v0.8.3-beta.1](https://github.com/miku332/STS2-GuZhenRen/releases/tag/v0.8.3-beta.1) | 0.6.16 |
+
+1. 安装支持当前游戏版本的 [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。
+2. 退出游戏。在上表对应发布页的 Assets 中下载以 `GuZhenRen-v` 开头的压缩包。GitHub 自动生成的 Source code 仅供开发使用。
+3. 备份并移出旧版模组，将压缩包解压到游戏的 `mods` 目录。确认 `mods/GuZhenRen/` 下有同名的 DLL、JSON 和 PCK 三个文件。
+4. 若已通过[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3781723792)安装，请避免同时加载手动安装的副本。联机前请全员核对游戏、模组和前置版本。
+
+[玩法入门](GUIDE.md) · [更新日志](CHANGELOG.md) · [历史版本](https://github.com/miku332/STS2-GuZhenRen/tags) · [反馈问题](https://github.com/miku332/STS2-GuZhenRen/issues)
 
 ## 交流群
 

@@ -26,7 +26,7 @@ for tag in ("game-0.107.1", "game-0.111.0", "game-0.113.0", "game-0.114.0"):
             errors.append((tag, "missing", path))
         elif path.startswith("GuZhenRen/images/") and current[path] != blob:
             errors.append((tag, "changed artwork, review", path))
-        elif path.startswith("GuZhenRen/localization/") and path.endswith(".json"):
+        elif current[path] != blob and path.startswith("GuZhenRen/localization/") and path.endswith(".json"):
             old = json.loads(git("show", tag + ":" + path))
             new = json.loads(git("show", "HEAD:" + path))
             for key in old.keys() - new.keys():
