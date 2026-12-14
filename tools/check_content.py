@@ -17,7 +17,7 @@ def inventory(rev):
 
 current = inventory("HEAD")
 errors = []
-for tag in ("game-0.107.1", "game-0.111.0", "game-0.113.0", "game-0.114.0"):
+for tag in ("game-0.107.1", "game-0.111.0", "game-0.113.0", "game-0.114.0", "v0.8.3-beta.1"):
     baseline = inventory(tag)
     for path, blob in baseline.items():
         if path.endswith((".import", ".uid")):

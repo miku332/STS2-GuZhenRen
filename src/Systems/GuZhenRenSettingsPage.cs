@@ -1,3 +1,5 @@
+using System.Text.Json;
+using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib;
 using STS2RitsuLib.Data;
@@ -14,7 +16,10 @@ public sealed class GuZhenRenSettings
 public static class GuZhenRenSettingsPage
 {
     private const string DataKey = "settings";
+    private const string SettingsFile = "settings.json";
     private static bool _registered;
+    private static bool _replaceGuWithQu;
+    private static bool _dirty;
 
     private static readonly ModSettingsCallbackValueBinding<bool>
         ReplaceGuWithQuBinding = new(
@@ -35,12 +40,7 @@ public static class GuZhenRenSettingsPage
         }
 
         _registered = true;
-        ModDataStore.For(Entry.ModId).Register<GuZhenRenSettings>(
-            key: DataKey,
-            fileName: "settings.json",
-            scope: SaveScope.Global,
-            defaultFactory: static () => new GuZhenRenSettings(),
-            autoCreateIfMissing: true);
+        LoadSettings();
 
         RitsuLibFramework.RegisterModSettings(Entry.ModId, page => page
             .WithTitle(ModSettingsText.Dynamic(
@@ -61,30 +61,75 @@ public static class GuZhenRenSettingsPage
                     ModSettingsText.Dynamic(GetToggleDescription))));
     }
 
-    private static bool ReadReplaceGuWithQu()
+    private static void LoadSettings()
     {
         try
         {
-            return ModDataStore.For(Entry.ModId)
-                .Get<GuZhenRenSettings>(DataKey)
-                .ReplaceGuWithQu;
+            var storage = ModStorage.For(Entry.ModId);
+            if (storage.Exists(SettingsFile))
+            {
+                var json = storage.ReadText(SettingsFile);
+                if (json is null)
+                {
+                    Entry.Logger.Warn("Could not read settings. Leaving the existing file intact.");
+                    return;
+                }
+
+                using var doc = JsonDocument.Parse(json);
+                _replaceGuWithQu = doc.RootElement
+                    .GetProperty(nameof(GuZhenRenSettings.ReplaceGuWithQu)).GetBoolean();
+                return;
+            }
+
+            // Only import a legacy preference when there is no account-scoped file.
+            var legacy = ModDataStore.For(Entry.ModId);
+            legacy.Register<GuZhenRenSettings>(DataKey, SettingsFile, SaveScope.Global,
+                autoCreateIfMissing: false);
+            _replaceGuWithQu = legacy.Get<GuZhenRenSettings>(DataKey).ReplaceGuWithQu;
+            _dirty = true;
+            Save();
         }
-        catch (InvalidOperationException)
+        catch (Exception ex)
         {
-            return false;
+            Entry.Logger.Warn($"Could not load display settings: {ex.Message}");
         }
     }
+
+    private static bool ReadReplaceGuWithQu() => _replaceGuWithQu;
 
     private static void WriteReplaceGuWithQu(bool value)
     {
-        ModDataStore.For(Entry.ModId).Modify<GuZhenRenSettings>(
-            DataKey,
-            settings => settings.ReplaceGuWithQu = value);
+        _replaceGuWithQu = value;
+        _dirty = true;
+        Save();
         RefreshLocalization();
     }
 
-    private static void Save() =>
-        ModDataStore.For(Entry.ModId).Save(DataKey);
+    private static void Save()
+    {
+        if (!_dirty)
+        {
+            return;
+        }
+
+        try
+        {
+            var json = JsonSerializer.Serialize(new GuZhenRenSettings
+            {
+                ReplaceGuWithQu = _replaceGuWithQu
+            });
+            if (ModStorage.For(Entry.ModId).WriteText(SettingsFile, json))
+            {
+                _dirty = false;
+                return;
+            }
+            Entry.Logger.Warn("Settings write refused. Keeping this session's display preference.");
+        }
+        catch (Exception ex)
+        {
+            Entry.Logger.Warn($"Could not save display settings: {ex.Message}");
+        }
+    }
 
     private static void RefreshLocalization()
     {

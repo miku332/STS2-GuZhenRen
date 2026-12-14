@@ -25,6 +25,7 @@ AssemblyLoadContext.Default.Resolving += (_, name) =>
 
 var assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(modPath);
 var failures = new List<string>();
+WorkshopCheck.Inspect(modPath, failures);
 var checkedTargets = 0;
 const BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 

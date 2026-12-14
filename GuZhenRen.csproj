@@ -4,7 +4,9 @@
     <ImplicitUsings>true</ImplicitUsings>
     <LangVersion>13.0</LangVersion>
     <Nullable>enable</Nullable>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The game owns the Godot runtime. Keep script generation, omit the standalone host entry point. -->
+    <GodotDisabledSourceGenerators>GodotPluginsInitializer</GodotDisabledSourceGenerators>
+    <RitsuLibAutoCopy Condition="'$(RitsuLibAutoCopy)' == ''">false</RitsuLibAutoCopy>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
@@ -25,7 +27,7 @@
 
   <ItemGroup>
     <Compile Remove="tools/**" />
-    <PackageReference Include="STS2.RitsuLib" Version="0.6.16" />
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.21" />
 
     <Reference Include="sts2">
       <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>
@@ -49,7 +51,7 @@
     <Error Text="Set STS2_DIR or pass -p:Sts2Dir=... before building GuZhenRen." />
   </Target>
 
-  <Target Name="Copy Mod" AfterTargets="Build">
+  <Target Name="Copy Mod" AfterTargets="Build" Condition="'$(DeployMod)' != 'false'">
     <Message Text="Copying Gu Zhen Ren mod to Slay the Spire 2..." Importance="high" />
     <MakeDir Directories="$(ModDeployDir)" />
     <Delete Files="$(ModDeployDir)\$(TargetName).pdb" />

@@ -8,7 +8,7 @@ func _initialize() -> void:
         return
 
     var manifest = JSON.parse_string(FileAccess.get_file_as_string("res://GuZhenRen.json"))
-    if manifest == null or manifest.get("version") != "0.8.3-beta.1" or manifest.get("min_game_version") != "0.115.0":
+    if manifest == null or manifest.get("version") != "0.8.3-beta.2" or manifest.get("min_game_version") != "0.115.0":
         push_error("The packed manifest does not target 0.115.0.")
         quit(1)
         return
@@ -37,5 +37,20 @@ func _initialize() -> void:
         quit(1)
         return
 
+    var paths: Array[String] = ["res://"]
+    var sources := 0
+    while not paths.is_empty():
+        var folder := paths.pop_back() as String
+        for dir in DirAccess.get_directories_at(folder):
+            paths.append(folder.path_join(dir))
+        for file in DirAccess.get_files_at(folder):
+            var path := folder.path_join(file)
+            if file.get_extension().to_lower() in ["exe", "dll", "so", "dylib", "gdextension", "ps1", "bat", "cmd", "py", "pck"] or path.begins_with("res://tools/"):
+                push_error("Unexpected package entry: " + path)
+                quit(1)
+                return
+            if file.ends_with(".cs"):
+                sources += 1
+    print("Packed C# files: ", sources)
     print("PASS: packed manifest, localizations, imported textures, and verification-tool exclusion.")
     quit(0)
