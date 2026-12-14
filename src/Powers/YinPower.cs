@@ -43,7 +43,8 @@ public sealed class YinPower : ModPowerTemplate
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target != Owner
             || amount <= 0
@@ -53,7 +54,10 @@ public sealed class YinPower : ModPowerTemplate
             return amount;
         }
 
-        GetInternalData<YinState>().PendingDamage = amount;
+        if (timing == DamagePreviewTiming.None)
+        {
+            GetInternalData<YinState>().PendingDamage = amount;
+        }
         return 0m;
     }
 

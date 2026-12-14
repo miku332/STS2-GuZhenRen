@@ -103,7 +103,8 @@ public sealed class NiLiuHe : ModRelicTemplate
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target != Owner.Creature
             || dealer is null
@@ -111,6 +112,11 @@ public sealed class NiLiuHe : ModRelicTemplate
             || !props.IsPoweredAttack())
         {
             return amount;
+        }
+
+        if (timing != DamagePreviewTiming.None)
+        {
+            return amount > 0 && Counter > 0 ? 0m : amount;
         }
 
         NiLiuHeReflectionState.BeginAttack(target);

@@ -54,7 +54,8 @@ public sealed class FeiGuDunGu : ModRelicTemplate
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target != Owner.Creature
             || amount <= 0
@@ -64,8 +65,11 @@ public sealed class FeiGuDunGu : ModRelicTemplate
             return amount;
         }
 
-        Counter--;
-        Flash();
+        if (timing == DamagePreviewTiming.None)
+        {
+            Counter--;
+            Flash();
+        }
         return 0;
     }
 }

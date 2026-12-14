@@ -101,7 +101,8 @@ public sealed class JiuLongWenHuShenPower : ModPowerTemplate
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target != Owner
             || Amount <= 0

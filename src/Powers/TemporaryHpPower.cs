@@ -33,7 +33,8 @@ public sealed class TemporaryHpPower : ModPowerTemplate
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        MegaCrit.Sts2.Core.Models.CardModel? cardSource)
+        MegaCrit.Sts2.Core.Models.CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target != Owner || amount <= 0 || Amount <= 0)
         {
@@ -46,7 +47,10 @@ public sealed class TemporaryHpPower : ModPowerTemplate
         }
 
         var absorbed = Math.Min(Amount, amount);
-        GetInternalData<AbsorptionState>().PendingAmount += absorbed;
+        if (timing == DamagePreviewTiming.None)
+        {
+            GetInternalData<AbsorptionState>().PendingAmount += absorbed;
+        }
         return amount - absorbed;
     }
 
