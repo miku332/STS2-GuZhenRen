@@ -1,5 +1,6 @@
 using GuZhenRen.Multiplayer;
 using GuZhenRen.Systems;
+using GuZhenRen.Tags;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
@@ -52,10 +53,13 @@ public sealed class YingShengChongPower : ModPowerTemplate
     {
         get
         {
+            if (Targets.TryGetValue(this, out var current) && current.CardIndex is null)
+            {
+                return new LocString("powers", "GU_ZHEN_REN_POWER_YING_SHENG_CHONG_POWER.no_target");
+            }
+
             var description = base.Description;
-            var cardName = Targets.TryGetValue(this, out var target)
-                ? target.CardName
-                : string.Empty;
+            var cardName = current?.CardName ?? string.Empty;
             description.Add("CardName", cardName);
             description.Add("HasTarget", !string.IsNullOrEmpty(cardName));
             return description;
@@ -66,6 +70,9 @@ public sealed class YingShengChongPower : ModPowerTemplate
         IconPath: "res://GuZhenRen/images/powers/YingShengChongPower.png",
         BigIconPath: "res://GuZhenRen/images/powers/YingShengChongPower_p.png");
 
+    private static bool CanTarget(CardModel card) =>
+        !card.Tags.Contains(GuZhenRenTags.XuYing);
+
     public override Task AfterPlayerTurnStart(
         PlayerChoiceContext choiceContext,
         Player player)
@@ -75,7 +82,7 @@ public sealed class YingShengChongPower : ModPowerTemplate
             return Task.CompletedTask;
         }
 
-        var cards = PileType.Hand.GetPile(player).Cards;
+        var cards = PileType.Hand.GetPile(player).Cards.Where(CanTarget).ToList();
         var target = cards.Count == 0
             ? null
             : player.RunState.Rng.CombatCardSelection.NextItem(cards);
@@ -105,6 +112,7 @@ public sealed class YingShengChongPower : ModPowerTemplate
         if (!Owner.IsAlive
             || !Targets.TryGetValue(this, out var target)
             || target.CardIndex is not { } targetCardIndex
+            || !CanTarget(cardPlay.Card)
             || cardPlay.Card.Owner.Creature != GetAffectedPlayer(target.AffectedPlayerNetId)
             || NetCombatCard.FromModel(cardPlay.Card).CombatCardIndex != targetCardIndex)
         {
@@ -151,7 +159,8 @@ public sealed class YingShengChongPower : ModPowerTemplate
         {
             target = NetCombatCard.ForTesting(cardIndex).ToCardModelOrNull();
             if (target?.Owner != affectedPlayer
-                || target.Pile?.Type != PileType.Hand)
+                || target.Pile?.Type != PileType.Hand
+                || !CanTarget(target))
             {
                 return Task.CompletedTask;
             }
