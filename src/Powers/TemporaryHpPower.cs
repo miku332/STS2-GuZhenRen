@@ -36,20 +36,19 @@ public sealed class TemporaryHpPower : ModPowerTemplate
         MegaCrit.Sts2.Core.Models.CardModel? cardSource,
         DamagePreviewTiming timing)
     {
-        if (target != Owner || amount <= 0 || Amount <= 0)
+        if (target != Owner)
         {
             return amount;
         }
 
-        if (props.HasFlag(ValueProp.Unblockable))
-        {
-            return amount;
-        }
-
-        var absorbed = Math.Min(Amount, amount);
+        var absorbed = amount > 0 && Amount > 0 && !props.HasFlag(ValueProp.Unblockable)
+            ? Math.Min(Amount, amount)
+            : 0m;
         if (timing == DamagePreviewTiming.None)
         {
-            GetInternalData<AbsorptionState>().PendingAmount += absorbed;
+            // 0.115 evaluates each hit twice around BeforeDamageReceived.
+            // Only the final calculation is committed, including a zero absorption.
+            GetInternalData<AbsorptionState>().PendingAmount = absorbed;
         }
         return amount - absorbed;
     }
