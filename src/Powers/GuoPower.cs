@@ -157,6 +157,7 @@ public sealed class GuoPower : ModPowerTemplate
                     state.Damage,
                     ValueProp.Unpowered,
                     Owner,
+                    null,
                     null);
             }
             else if (state.StoredPower is not null)

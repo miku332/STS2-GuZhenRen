@@ -8,8 +8,8 @@ internal static class ModUpdateSystem
 {
     private const ulong WorkshopItemId = 3781723792;
 
-    private static readonly Uri StableManifestUri = new(
-        "https://update.miku233.net/stable.json");
+    private static readonly Uri ManifestUri = new(
+        "https://update.miku233.net/0.111.0.json");
 
     private static readonly Uri WorkshopPageUri = new(
         "https://steamcommunity.com/sharedfiles/filedetails/?id=3781723792");
@@ -30,9 +30,9 @@ internal static class ModUpdateSystem
             var registration = RitsuLibFramework.RegisterModUpdateCheck(new ModUpdateCheckOptions
             {
                 ModId = Entry.ModId,
-                DisplayName = "Gu Zhen Ren / 蛊真人",
+                DisplayName = "Gu Zhen Ren / 蛊真人 (0.111.0)",
                 CurrentVersion = Entry.Version,
-                ManifestUri = StableManifestUri,
+                ManifestUri = ManifestUri,
                 ReleasePageUri = releasePageUri,
                 ToastDurationSeconds = 10.0,
                 InstallSourceAssembly = assembly,
@@ -40,7 +40,7 @@ internal static class ModUpdateSystem
             });
 
             Entry.Logger.Info(
-                $"Registered update check for version {Entry.Version} using {StableManifestUri}.");
+                $"Registered update check for version {Entry.Version} using {ManifestUri}.");
             return registration;
         }
         catch (Exception ex)

@@ -48,7 +48,7 @@ public sealed class JuChiJinWu : GuZhenRenCardTemplate
 
         var hits = (int)DynamicVars["Hits"].BaseValue;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitCount(hits)
             .WithHitFx("vfx/vfx_flying_slash", null, null)

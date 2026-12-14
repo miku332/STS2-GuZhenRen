@@ -1,4 +1,5 @@
 using GuZhenRen.Tags;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -27,7 +28,8 @@ public sealed class GuangDaoDaoHenPower : AbstractDaoHenPower
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        CardPlay? cardPlay)
     {
         if (dealer != Owner
             || cardSource is null

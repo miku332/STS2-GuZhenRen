@@ -176,6 +176,7 @@ public abstract class AbstractXuYingCard : GuZhenRenCardTemplate, IProbabilityCa
         new()
         {
             Card = this,
+            Player = Owner,
             Target = target,
             ResultPile = PileType.None,
             Resources = new ResourceInfo

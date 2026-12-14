@@ -181,7 +181,8 @@ public sealed class YiLuan : GuZhenRenCardTemplate, IProbabilityCard
             yiLuan.DynamicVars["HpLoss"].BaseValue,
             ValueProp.Unblockable | ValueProp.Unpowered,
             yiLuan.Owner.Creature,
-            yiLuan);
+            yiLuan,
+            null);
     }
 }
 

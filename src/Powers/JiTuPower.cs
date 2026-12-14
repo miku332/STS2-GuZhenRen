@@ -58,7 +58,11 @@ public sealed class JiTuPower : ModPowerTemplate
         }
 
         Flash();
-        await CreatureCmd.LoseBlock(Owner, Owner.Block - retainAmount);
+        await CreatureCmd.LoseBlock(
+            choiceContext,
+            Owner,
+            Owner.Block - retainAmount,
+            Owner);
     }
 
     private bool HasSturdyClamp =>

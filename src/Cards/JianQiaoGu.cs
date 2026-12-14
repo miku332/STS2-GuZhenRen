@@ -99,7 +99,8 @@ public sealed class JianQiaoGuModifierCapability : OneShotCardPlayCapability,
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource) =>
+        CardModel? cardSource,
+        CardPlay? cardPlay) =>
         dealer == Owner?.Owner.Creature
             && cardSource == Owner
             && props.IsPoweredAttack()

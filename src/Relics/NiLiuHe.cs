@@ -150,10 +150,11 @@ public sealed class NiLiuHe : ModRelicTemplate
         _pendingReflections.Dequeue();
         await CreatureCmd.Damage(
             choiceContext,
-            pending.Attacker,
+            [pending.Attacker],
             pending.Damage,
             ValueProp.Unpowered,
             pending.Attacker,
-            pending.CardSource);
+            pending.CardSource,
+            null);
     }
 }

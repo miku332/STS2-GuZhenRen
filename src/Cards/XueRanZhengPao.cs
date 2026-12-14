@@ -54,7 +54,8 @@ public sealed class XueRanZhengPao : AbstractShaZhaoCard
             DynamicVars["HpLoss"].BaseValue,
             ValueProp.Unblockable | ValueProp.Unpowered,
             Owner.Creature,
-            this);
+            this,
+            null);
 
         await CreatureCmd.GainBlock(
             Owner.Creature,

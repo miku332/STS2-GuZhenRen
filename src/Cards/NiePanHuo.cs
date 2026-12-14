@@ -53,7 +53,8 @@ public sealed class NiePanHuo : AbstractShaZhaoCard
                 damage,
                 ValueProp.Unblockable | ValueProp.Unpowered,
                 Owner.Creature,
-                this);
+                this,
+                null);
         }
 
         if (!Owner.Creature.IsAlive)

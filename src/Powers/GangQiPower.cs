@@ -26,7 +26,8 @@ public sealed class GangQiPower : ModPowerTemplate
         Creature? target,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource) =>
+        CardModel? cardSource,
+        CardPlay? cardPlay) =>
         target == Owner ? Math.Max(0, Amount) : decimal.MaxValue;
 
     public override async Task AfterDamageReceived(

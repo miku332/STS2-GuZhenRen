@@ -50,7 +50,7 @@ public sealed class DieYingGu : GuZhenRenCardTemplate
         var swordMarks = DynamicVars["JianHenPower"].BaseValue + swordShadowCount * growth;
 
         await DamageCmd.Attack(damage)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_flying_slash")
             .Execute(choiceContext);

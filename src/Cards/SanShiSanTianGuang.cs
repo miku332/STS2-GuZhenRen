@@ -56,7 +56,7 @@ public sealed class SanShiSanTianGuang : AbstractShaZhaoCard
             .GetPowerAmount<ShanYaoHistoryPower>();
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .TargetingAllOpponents(CombatState)
             .WithHitFx("vfx/vfx_starry_impact")
             .Execute(choiceContext);

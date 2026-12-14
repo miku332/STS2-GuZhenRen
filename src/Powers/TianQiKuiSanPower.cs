@@ -35,6 +35,7 @@ public sealed class TianQiKuiSanPower : ModPowerTemplate
                 6 * Amount,
                 ValueProp.Unblockable | ValueProp.Unpowered,
                 Applier,
+                null,
                 null);
         }
     }

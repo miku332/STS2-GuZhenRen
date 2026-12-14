@@ -190,7 +190,7 @@ public sealed class RanNianFeiShi : AbstractShaZhaoCard
         Creature target)
     {
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, null)
             .Targeting(target)
             .WithHitFx("vfx/vfx_rock_shatter")
             .Execute(choiceContext);

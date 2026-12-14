@@ -240,6 +240,7 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
                     6m,
                     ValueProp.Unblockable | ValueProp.Unpowered,
                     owner.Creature,
+                    null,
                     null);
                 break;
             case AiQingNegativeOutcome.LoseMaxHp:

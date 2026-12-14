@@ -57,6 +57,7 @@ public sealed class XianQiaoBengKuiPower : ModPowerTemplate
             10,
             ValueProp.Unblockable | ValueProp.Unpowered,
             Applier,
+            null,
             null);
 
         if (Amount > 1)

@@ -50,7 +50,7 @@ public sealed class JiangHeRiXiaGu : GuZhenRenCardTemplate
         for (var i = 0; i < hits; i++)
         {
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, cardPlay)
                 .TargetingAllOpponents(CombatState)
                 .WithHitFx("vfx/vfx_starry_impact")
                 .Execute(choiceContext);
