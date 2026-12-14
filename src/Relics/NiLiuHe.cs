@@ -27,7 +27,8 @@ public sealed class NiLiuHe : ModRelicTemplate
     public const int MaxWater = 9;
 
     private int _counter = 3;
-    private readonly Queue<PendingReflection> _pendingReflections = [];
+    private PendingReflection? _candidate;
+    private Stack<PendingReflection>? _pendingReflections;
 
     public override RelicRarity Rarity => RelicRarity.Event;
 
@@ -66,7 +67,11 @@ public sealed class NiLiuHe : ModRelicTemplate
         return Task.CompletedTask;
     }
 
-    public void ResetCombatState() => _pendingReflections.Clear();
+    public void ResetCombatState()
+    {
+        _candidate = null;
+        _pendingReflections = null;
+    }
 
     public override Task AfterRoomEntered(AbstractRoom room)
     {
@@ -114,24 +119,28 @@ public sealed class NiLiuHe : ModRelicTemplate
             return amount;
         }
 
-        if (timing != DamagePreviewTiming.None)
+        // 0.115 computes each hit twice with timing=None, before and after
+        // BeforeDamageReceived. Only the final modifiers receive the commit hook.
+        var reflect = amount >= 1m && Counter > 0;
+        if (timing == DamagePreviewTiming.None)
         {
-            return amount > 0 && Counter > 0 ? 0m : amount;
+            NiLiuHeReflectionState.BeginAttack(target);
+            _candidate = reflect ? new PendingReflection(target, dealer, amount, cardSource) : null;
         }
+        return reflect ? 0m : amount;
+    }
 
-        NiLiuHeReflectionState.BeginAttack(target);
-        if (amount <= 0 || !TryConsumeWater())
+    public override Task AfterModifyingHpLostBeforeOsty()
+    {
+        var hit = _candidate;
+        _candidate = null;
+        if (hit is not null && TryConsumeWater())
         {
-            return amount;
+            (_pendingReflections ??= new()).Push(hit);
+            NiLiuHeReflectionState.MarkAttackReflected(hit.Target, hit.Attacker);
+            Entry.Logger.Info($"[NiLiuHe] Prevented {hit.Damage} damage, water remaining: {Counter}.");
         }
-
-        _pendingReflections.Enqueue(new PendingReflection(
-            target,
-            dealer,
-            amount,
-            cardSource));
-        NiLiuHeReflectionState.MarkAttackReflected(target, dealer);
-        return 0m;
+        return Task.CompletedTask;
     }
 
     public override async Task AfterDamageReceived(
@@ -142,7 +151,7 @@ public sealed class NiLiuHe : ModRelicTemplate
         Creature? dealer,
         CardModel? cardSource)
     {
-        if (_pendingReflections.Count == 0)
+        if (_pendingReflections is not { Count: > 0 } || !props.IsPoweredAttack())
         {
             return;
         }
@@ -153,7 +162,7 @@ public sealed class NiLiuHe : ModRelicTemplate
             return;
         }
 
-        _pendingReflections.Dequeue();
+        _pendingReflections.Pop();
         await CreatureCmd.Damage(
             choiceContext,
             [pending.Attacker],
