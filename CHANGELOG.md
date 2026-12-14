@@ -1,5 +1,10 @@
 # 更新日志 / Changelog
 
+## 0.8.3-beta.6 · 游戏 0.115.0
+
+- 修复「智障」临时生命在同一击中重复扣层的问题。格挡优先，临时生命只抵扣最终可吸收的伤害。详见 [#3](https://github.com/miku332/STS2-GuZhenRen/issues/3)。
+- Fixed double spending of Temporary HP from 智障. Only the final damage after Block consumes Temporary HP.
+
 ## 0.8.3-beta.5 · 游戏 0.115.0
 
 - 应声虫仅在没有指定牌时说明虚影牌不会被指定。
