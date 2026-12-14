@@ -4,6 +4,7 @@ using HarmonyLib;
 using GuZhenRen.Acts;
 using GuZhenRen.Encounters;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Encounters;
@@ -166,6 +167,29 @@ public static class Act4Patch
         DrawPathsMethod?.Invoke(
             __instance,
             [nodes[map.BossMapPoint.coord], map.BossMapPoint]);
+    }
+
+    [HarmonyPatch(typeof(RunManager), nameof(RunManager.GenerateRooms))]
+    [HarmonyPostfix]
+    public static void PostfixGenerateRunRooms(RunManager __instance)
+    {
+        var state = GetRunState(__instance);
+        if (state is null || state.Acts.Count != 4 || state.Acts[3] is not GuZhenRenFinalAct
+            || !__instance.HasAscension(AscensionLevel.DoubleBoss))
+        {
+            return;
+        }
+
+        // The base game assigns the second boss to the last act, which is Heavenly Court here.
+        var thirdAct = state.Acts[2];
+        if (thirdAct.HasSecondBoss)
+        {
+            return;
+        }
+
+        var secondBoss = state.Rng.UpFront.NextItem(
+            thirdAct.AllBossEncounters.Where(boss => boss.Id != thirdAct.BossEncounter.Id));
+        thirdAct.SetSecondBossEncounter(secondBoss);
     }
 
     [HarmonyPatch(typeof(ActModel), nameof(ActModel.GenerateRooms),
