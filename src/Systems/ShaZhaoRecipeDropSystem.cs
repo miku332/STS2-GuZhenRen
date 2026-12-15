@@ -6,8 +6,10 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib;
 using STS2RitsuLib.Networking.ManagedActions;
 
@@ -38,6 +40,18 @@ internal static class ShaZhaoRecipeDropSystem
                     player.NetId,
                     GetCombatTribulationType(player)))
                 .ToArray());
+
+        if (RunManager.Instance.NetService.Type == NetGameType.Singleplayer)
+        {
+            // The managed action can run after the victory save. Settle locally
+            // so the save includes both the reward RNG and the extra rewards.
+            if (!room.IsPreFinished)
+            {
+                AddCombatRewards(room, payload);
+            }
+
+            return;
+        }
 
         NetGuZhenRenActions.RequestWithRetry(
             () => NetGuZhenRenActions.RequestShaZhaoRecipeRewards(payload),
