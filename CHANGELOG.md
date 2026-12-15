@@ -1,5 +1,10 @@
 # 更新日志 / Changelog
 
+## 0.8.3-beta.7 · 游戏 0.115.0
+
+- 修复开启「第四幕：天庭」后进阶 10 第三幕缺少第二位首领的问题。新开局会先挑战两位不同的第三幕首领，再进入天庭挑战龙公。已有存档不会补生成首领。感谢 @hanhan-tg 提供复现步骤与验证结果（[#5](https://github.com/miku332/STS2-GuZhenRen/issues/5)）。
+- Restored the second Act 3 boss on Ascension 10 when Heaven is enabled. New runs face two distinct bosses before Long Gong. Existing saves are unchanged.
+
 ## 0.8.3-beta.6 · 游戏 0.115.0
 
 - 修复「智障」临时生命在同一击中重复扣层的问题。格挡优先，临时生命只抵扣最终可吸收的伤害。详见 [#3](https://github.com/miku332/STS2-GuZhenRen/issues/3)。

@@ -8,7 +8,7 @@ func _initialize() -> void:
         return
 
     var manifest = JSON.parse_string(FileAccess.get_file_as_string("res://GuZhenRen.json"))
-    if manifest == null or manifest.get("version") != "0.8.3-beta.6" or manifest.get("min_game_version") != "0.115.0":
+    if manifest == null or manifest.get("version") != "0.8.3-beta.7" or manifest.get("min_game_version") != "0.115.0":
         push_error("The packed manifest does not target 0.115.0.")
         quit(1)
         return
