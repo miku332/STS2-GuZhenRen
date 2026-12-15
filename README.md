@@ -13,7 +13,7 @@
 | 游戏分支 | 游戏版本 | 模组下载 | RitsuLib 最低版本 |
 | --- | --- | --- | --- |
 | [正式版](https://github.com/miku332/STS2-GuZhenRen/tree/main) | 0.111.1 | [v0.8.3](https://github.com/miku332/STS2-GuZhenRen/releases/tag/v0.8.3) | 0.5.12 |
-| [测试版](https://github.com/miku332/STS2-GuZhenRen/tree/beta) | 0.115.0 | [v0.8.3-beta.6](https://github.com/miku332/STS2-GuZhenRen/releases/tag/v0.8.3-beta.6) | 0.6.21 |
+| [测试版](https://github.com/miku332/STS2-GuZhenRen/tree/beta) | 0.115.0 | [v0.8.3-beta.7](https://github.com/miku332/STS2-GuZhenRen/releases/tag/v0.8.3-beta.7) | 0.6.21 |
 
 1. 安装支持当前游戏版本的 [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。
 2. 退出游戏。在上表对应发布页的 Assets 中下载以 `GuZhenRen-v` 开头的压缩包。GitHub 自动生成的 Source code 仅供开发使用。
