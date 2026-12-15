@@ -4,6 +4,7 @@ using HarmonyLib;
 using GuZhenRen.Acts;
 using GuZhenRen.Encounters;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Encounters;
@@ -166,6 +167,31 @@ public static class Act4Patch
         DrawPathsMethod?.Invoke(
             __instance,
             [nodes[map.BossMapPoint.coord], map.BossMapPoint]);
+    }
+
+    [HarmonyPatch(typeof(RunManager), nameof(RunManager.GenerateRooms))]
+    [HarmonyPostfix]
+    public static void RestoreActThreeDoubleBoss(RunManager __instance)
+    {
+        // Vanilla only rolls Double Boss for the last act. Heaven is an extra act.
+        var state = GetRunState(__instance);
+        if (state?.Acts.Count != 4 || state.Acts[3] is not GuZhenRenFinalAct
+            || !__instance.AscensionManager.HasLevel(AscensionLevel.DoubleBoss))
+        {
+            return;
+        }
+
+        var third = state.Acts[2];
+        if (third.HasSecondBoss || third.BossEncounter is not { } first)
+        {
+            return;
+        }
+
+        var candidates = third.AllBossEncounters.Where(boss => boss.Id != first.Id).ToList();
+        if (candidates.Count > 0)
+        {
+            third.SetSecondBossEncounter(state.Rng.UpFront.NextItem(candidates));
+        }
     }
 
     [HarmonyPatch(typeof(ActModel), nameof(ActModel.GenerateRooms),

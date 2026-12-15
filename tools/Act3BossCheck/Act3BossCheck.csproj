@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RitsuLibAutoCopy>false</RitsuLibAutoCopy>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ModDll Condition="'$(ModDll)' == ''">$(MSBuildThisFileDirectory)../../.godot/mono/temp/bin/Release/GuZhenRen.dll</ModDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="sts2" HintPath="$(Sts2Dir)/data_sts2_windows_x86_64/sts2.dll" />
+    <Reference Include="GuZhenRen" HintPath="$(ModDll)" />
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.21" />
+  </ItemGroup>
+</Project>
