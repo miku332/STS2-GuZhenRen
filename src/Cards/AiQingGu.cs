@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
@@ -19,6 +20,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Networking.ManagedActions;
 using STS2RitsuLib.Scaffolding.Content;
+using STS2RitsuLib.Ui.Toast;
 
 namespace GuZhenRen.Cards;
 
@@ -170,22 +172,41 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
             return;
         }
 
-        var escapeAfterEffects = await ApplyPositiveEffect(
-            context.PlayerChoiceContext,
+        var showNotice = owner.NetId == RunManager.Instance.NetService.NetId;
+        var positive = await ApplyPositiveEffect(
             owner,
             context.Message);
         PlayPositiveEffectVfx(owner, context.Message.PositiveOutcome);
-        await ApplyNegativeEffect(
+        var negative = await ApplyNegativeEffect(
             context.PlayerChoiceContext,
             owner,
             context.Message.NegativeOutcome,
             card);
         await CardCmd.Exhaust(context.PlayerChoiceContext, card);
 
-        if (escapeAfterEffects && owner.Creature.IsAlive)
+        if (context.Message.PositiveOutcome == AiQingPositiveOutcome.Escape)
         {
-            await EscapeCombat(owner);
+            var escaped = owner.Creature.IsAlive && await EscapeCombat(owner);
+            positive = escaped ? ("escape", null) : ("escapeFailed", null);
         }
+
+        if (showNotice)
+        {
+            var message = $"{GetNoticeText(positive.Key, positive.Detail)}\n{GetNoticeText(negative.Key, negative.Detail)}";
+            RitsuToastService.Show(new RitsuToastRequest(
+                message, GetNoticeText("title"), null, RitsuToastLevel.Info, 6.0, null) { IsPersistent = false });
+        }
+    }
+
+    private static string GetNoticeText(string key, string? detail = null)
+    {
+        var text = new LocString("cards", $"GU_ZHEN_REN_CARD_AI_QING_GU.notice.{key}");
+        if (detail is not null)
+        {
+            text.Add("Detail", detail);
+        }
+
+        return text.GetFormattedText();
     }
 
     private static void PlayPositiveEffectVfx(
@@ -206,36 +227,38 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
         }
     }
 
-    private static async Task<bool> ApplyPositiveEffect(
-        PlayerChoiceContext choiceContext,
+    private static async Task<(string Key, string? Detail)> ApplyPositiveEffect(
         Player owner,
         AiQingGuPayload payload)
     {
         switch (payload.PositiveOutcome)
         {
             case AiQingPositiveOutcome.Card:
-                await AddRandomShaZhao(choiceContext, owner, payload.PositiveModelId);
-                return false;
+                var card = await AddRandomShaZhao(owner, payload.PositiveModelId);
+                return card is null ? ("noCard", null) : ("card", card.Title);
             case AiQingPositiveOutcome.Relic:
-                await ObtainRandomRelic(owner, payload);
-                return false;
+                var relic = await ObtainRandomRelic(owner, payload);
+                return relic is null ? ("noRelic", null) : ("relic", relic.Title.GetFormattedText());
             case AiQingPositiveOutcome.Heal:
+                var hpBefore = owner.Creature.CurrentHp;
                 await CreatureCmd.Heal(owner.Creature, 15m);
-                return false;
+                return ("heal", (owner.Creature.CurrentHp - hpBefore).ToString());
             default:
-                return true;
+                return ("escape", null);
         }
     }
 
-    private static async Task ApplyNegativeEffect(
+    private static async Task<(string Key, string? Detail)> ApplyNegativeEffect(
         PlayerChoiceContext choiceContext,
         Player owner,
         AiQingNegativeOutcome outcome,
         CardModel source)
     {
+        var creature = owner.Creature;
         switch (outcome)
         {
             case AiQingNegativeOutcome.Damage:
+                var hpBefore = creature.CurrentHp;
                 await CreatureCmd.Damage(
                     choiceContext,
                     owner.Creature,
@@ -244,30 +267,35 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
                     owner.Creature,
                     null,
                     null);
-                break;
+                return ("damage", Math.Max(0, hpBefore - creature.CurrentHp).ToString());
             case AiQingNegativeOutcome.LoseMaxHp:
+                var maxHpBefore = creature.MaxHp;
                 await CreatureCmd.LoseMaxHp(
                     choiceContext,
                     owner.Creature,
                     3m,
                     source);
-                break;
+                return ("maxHp", (maxHpBefore - creature.MaxHp).ToString());
             case AiQingNegativeOutcome.Strength:
+                var strengthBefore = creature.GetPowerAmount<StrengthPower>();
                 await PowerCmd.Apply<StrengthPower>(
                     choiceContext,
                     owner.Creature,
                     -2,
                     owner.Creature,
                     null);
-                break;
+                return ("strength", (strengthBefore - creature.GetPowerAmount<StrengthPower>()).ToString());
             case AiQingNegativeOutcome.Dexterity:
+                var dexterityBefore = creature.GetPowerAmount<DexterityPower>();
                 await PowerCmd.Apply<DexterityPower>(
                     choiceContext,
                     owner.Creature,
                     -2,
                     owner.Creature,
                     null);
-                break;
+                return ("dexterity", (dexterityBefore - creature.GetPowerAmount<DexterityPower>()).ToString());
+            default:
+                return ("noPenalty", null);
         }
     }
 
@@ -303,57 +331,57 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
         return owner.RunState.Rng.CombatCardSelection.NextItem(candidates);
     }
 
-    private static async Task AddRandomShaZhao(
-        PlayerChoiceContext choiceContext,
+    private static async Task<CardModel?> AddRandomShaZhao(
         Player owner,
         string? modelId)
     {
         if (string.IsNullOrWhiteSpace(modelId)
             || CombatManager.Instance.IsOverOrEnding)
         {
-            return;
+            return null;
         }
 
         var canonical = ModelDb.GetByIdOrNull<CardModel>(
             ModelId.Deserialize(modelId));
         if (canonical is null || owner.Creature.CombatState is null)
         {
-            return;
+            return null;
         }
 
         var copy = owner.Creature.CombatState.CreateCard(canonical, owner);
-        await CardPileCmd.AddGeneratedCardToCombat(
+        var result = await CardPileCmd.AddGeneratedCardToCombat(
             copy,
             PileType.Hand,
             owner,
             CardPilePosition.Bottom);
+        return result.success ? result.cardAdded : null;
     }
 
-    private static async Task ObtainRandomRelic(
+    private static async Task<RelicModel?> ObtainRandomRelic(
         Player owner,
         AiQingGuPayload payload)
     {
         if (string.IsNullOrWhiteSpace(payload.PositiveModelId))
         {
-            return;
+            return null;
         }
 
         var canonical = ModelDb.GetByIdOrNull<RelicModel>(
             ModelId.Deserialize(payload.PositiveModelId));
         if (canonical is null)
         {
-            return;
+            return null;
         }
 
-        await RelicCmd.Obtain(canonical.ToMutable(), owner);
+        return await RelicCmd.Obtain(canonical.ToMutable(), owner);
     }
 
-    private static async Task EscapeCombat(Player owner)
+    private static async Task<bool> EscapeCombat(Player owner)
     {
         if (owner.RunState.CurrentRoom is not CombatRoom room
             || owner.Creature.CombatState is null)
         {
-            return;
+            return false;
         }
 
         AiQingGuEscapeRewardPatch.SkipRewardsFor(room);
@@ -366,6 +394,7 @@ public sealed class AiQingGu : GuZhenRenCardTemplate
         }
 
         await CombatManager.Instance.CheckWinCondition();
+        return true;
     }
 
     private static bool IsAllowedRandomRelic(RelicModel relic, IRunState runState)
