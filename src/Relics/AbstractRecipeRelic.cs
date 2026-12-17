@@ -60,6 +60,8 @@ public abstract class AbstractRecipeRelic
         }
 
         options.Add(new AssembleShaZhaoRestSiteOption(player));
+        if (MegaCrit.Sts2.Core.Runs.RunManager.Instance.NetService?.Type == MegaCrit.Sts2.Core.Multiplayer.Game.NetGameType.Singleplayer)
+            options.Add(new RecipePreviewRestSiteOption(player));
         return true;
     }
 

@@ -1,4 +1,11 @@
 {
+  "GU_ZHEN_REN_RECIPE_PREVIEW.name": "Preview Killer Moves",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.description": "Check missing materials for uncrafted recipes without spending an action.",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.choose": "Select a Killer Move to inspect it. Confirm or go back to exit.",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.materials_title": "Materials",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.materials_hint": "Select a Killer Move to see its materials.",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.missing": "Missing · {Requirement}",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.matched": "Ready · {Requirement} ({Card})",
   "GU_ZHEN_REN_ASSEMBLE_SHA_ZHAO.name": "Killer Move (No Action Cost)",
   "GU_ZHEN_REN_ASSEMBLE_SHA_ZHAO.description": "Consume the materials specified by a Gu recipe to refine a Killer Move card.",
   "GU_ZHEN_REN_ASSEMBLE_SHA_ZHAO.descriptionDisabled": "No recipe currently has all required materials.",

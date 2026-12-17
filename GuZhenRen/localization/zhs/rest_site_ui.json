@@ -1,4 +1,11 @@
 {
+  "GU_ZHEN_REN_RECIPE_PREVIEW.name": "杀招预览",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.description": "查看未合成的杀招和所缺材料，不消耗行动。",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.choose": "选择杀招查看材料，确认或返回即可退出。",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.materials_title": "蛊方材料",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.materials_hint": "点选一张杀招牌查看所需材料。",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.missing": "缺少 · {Requirement}",
+  "GU_ZHEN_REN_RECIPE_PREVIEW.matched": "已有 · {Requirement}（{Card}）",
   "GU_ZHEN_REN_ASSEMBLE_SHA_ZHAO.name": "杀招（不消耗行动）",
   "GU_ZHEN_REN_ASSEMBLE_SHA_ZHAO.description": "消耗蛊方指定的材料，炼成一张杀招牌。",
   "GU_ZHEN_REN_ASSEMBLE_SHA_ZHAO.descriptionDisabled": "当前没有材料齐全的蛊方。",
