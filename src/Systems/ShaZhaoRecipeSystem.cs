@@ -175,7 +175,7 @@ internal static class ShaZhaoRecipeSystem
                 MatchesIngredient(ingredient, selectedIngredients[index]))
             .All(static matches => matches);
 
-    private static bool MatchesIngredient(
+    internal static bool MatchesIngredient(
         RecipeIngredient ingredient,
         CardModel card) =>
         ingredient.Matches(card)

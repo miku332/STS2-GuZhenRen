@@ -44,9 +44,8 @@ public sealed class ShaZhaoRecipeSelectionBackPatch : IPatchMethod
     public static void Postfix(NSimpleCardSelectScreen __instance)
     {
         if (PrefsField?.GetValue(__instance) is not CardSelectorPrefs prefs
-            || prefs.Prompt.LocTable != "card_selection"
-            || prefs.Prompt.LocEntryKey
-                != "GU_ZHEN_REN_ASSEMBLE_CHOOSE_RECIPE"
+            || !(prefs.Prompt.LocTable == "card_selection" && prefs.Prompt.LocEntryKey == "GU_ZHEN_REN_ASSEMBLE_CHOOSE_RECIPE"
+                || prefs.Prompt.LocTable == "rest_site_ui" && prefs.Prompt.LocEntryKey == "GU_ZHEN_REN_RECIPE_PREVIEW.choose")
             || __instance.HasNode(BackButtonName))
         {
             return;
@@ -119,9 +118,8 @@ public sealed class ShaZhaoRecipeSelectionReplacePatch : IPatchMethod
         CardModel card)
     {
         if (PrefsField?.GetValue(__instance) is not CardSelectorPrefs prefs
-            || prefs.Prompt.LocTable != "card_selection"
-            || prefs.Prompt.LocEntryKey
-                != "GU_ZHEN_REN_ASSEMBLE_CHOOSE_RECIPE"
+            || !(prefs.Prompt.LocTable == "card_selection" && prefs.Prompt.LocEntryKey == "GU_ZHEN_REN_ASSEMBLE_CHOOSE_RECIPE"
+                || prefs.Prompt.LocTable == "rest_site_ui" && prefs.Prompt.LocEntryKey == "GU_ZHEN_REN_RECIPE_PREVIEW.choose")
             || prefs.MaxSelect != 1
             || SelectedCardsField?.GetValue(__instance)
                 is not HashSet<CardModel> selectedCards
